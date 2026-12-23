@@ -1,0 +1,3072 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Sheno Games | شينو جيمز</title>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <style>
+    /* Reset & Base - Zero External CSS Dependencies */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-top: #0b3a2c;
+      --bg-mid: #07131a;
+      --bg-bot: #050a10;
+      --card-bg: #111827;
+      --card-border: rgba(255, 255, 255, 0.1);
+      --text-main: #ffffff;
+      --text-muted: #9ca3af;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --amber: #f59e0b;
+      --sky: #38bdf8;
+      --purple: #a855f7;
+      --rose: #f43f5e;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 0%, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bot) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-bottom: 44px;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 19, 26, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 0;
+      margin-bottom: 24px;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-btn {
+      background: none;
+      border: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      color: #fff;
+      display: block;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #34d399;
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.15); }
+    .icon-btn:active { transform: scale(0.95); }
+
+    .btn-home-top {
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .online-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+    .online-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    /* Screens */
+    .screen { display: none; }
+    .screen.active {
+      display: block;
+      animation: fadeUp 0.25s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .shake { animation: shakeX 0.35s ease; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      margin: 12px 0 30px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 6vw, 3.2rem);
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      text-shadow: 0 4px 20px rgba(16, 185, 129, 0.25);
+    }
+
+    .hero p {
+      color: #6ee7b7;
+      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+      font-weight: 700;
+    }
+
+    /* Games Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .games-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+
+    .game-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: right;
+      cursor: pointer;
+      color: #fff;
+      width: 100%;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--emerald);
+      box-shadow: 0 14px 36px rgba(16, 185, 129, 0.22);
+    }
+
+    .game-card:active { transform: scale(0.985); }
+    .game-card.span-full { grid-column: 1 / -1; }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .card-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .ic-emerald { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); }
+    .ic-amber   { background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.4); }
+    .ic-sky     { background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.4); }
+    .ic-purple  { background: rgba(168, 85, 247, 0.15); border-color: rgba(168, 85, 247, 0.4); }
+    .ic-rose    { background: rgba(244, 63, 94, 0.15);  border-color: rgba(244, 63, 94, 0.4); }
+
+    .pill-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .b-emerald { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .b-amber   { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+    .b-sky     { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+    .b-purple  { background: rgba(168, 85, 247, 0.15); color: #d8b4fe; border-color: rgba(168, 85, 247, 0.35); }
+    .b-rose    { background: rgba(244, 63, 94, 0.15);  color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
+
+    .diff-easy { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border-color: #10b981; }
+    .diff-med  { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border-color: #f59e0b; }
+    .diff-hard { background: rgba(244, 63, 94, 0.2);  color: #fda4af; border-color: #f43f5e; }
+
+    .card-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .t-emerald { color: #34d399; }
+    .t-amber   { color: #fbbf24; }
+    .t-sky     { color: #38bdf8; }
+    .t-purple  { color: #c084fc; }
+    .t-rose    { color: #fb7185; }
+
+    /* Shared Panel */
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+      margin-bottom: 16px;
+    }
+
+    .panel-narrow {
+      max-width: 540px;
+      margin: 12px auto;
+      text-align: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 16px;
+      border: none;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s, filter 0.14s, opacity 0.14s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #052e16;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #050a10;
+    }
+
+    .btn-secondary {
+      background: #1f2937;
+      color: #e5e7eb;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .btn-secondary:hover:not(:disabled) { background: #374151; }
+
+    .btn-back {
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .mode-option {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: right;
+      cursor: pointer;
+      color: #fff;
+      font-family: inherit;
+      margin-bottom: 12px;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .mode-option:active { transform: scale(0.98); }
+    .mode-online {
+      background: rgba(245, 158, 11, 0.14);
+      border: 2px solid rgba(245, 158, 11, 0.55);
+    }
+    .mode-bot {
+      background: rgba(56, 189, 248, 0.12);
+      border: 2px solid rgba(56, 189, 248, 0.45);
+    }
+    .mode-local {
+      background: rgba(16, 185, 129, 0.12);
+      border: 2px solid rgba(16, 185, 129, 0.45);
+    }
+
+    /* Online Room Box */
+    .room-code-display {
+      font-size: 2.8rem;
+      font-weight: 900;
+      letter-spacing: 10px;
+      color: #fbbf24;
+      background: rgba(0, 0, 0, 0.45);
+      border: 2px dashed rgba(245, 158, 11, 0.6);
+      border-radius: 18px;
+      padding: 16px;
+      margin: 16px 0;
+      direction: ltr;
+    }
+
+    .room-join-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .room-code-input {
+      flex: 1;
+      text-align: center;
+      letter-spacing: 6px;
+      font-size: 1.4rem;
+      font-weight: 900;
+      direction: ltr;
+    }
+
+    .room-status {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .room-status.err {
+      background: rgba(244, 63, 94, 0.15);
+      border-color: rgba(244, 63, 94, 0.4);
+      color: #fecdd3;
+    }
+
+    /* Scoreboard */
+    .scoreboard {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .player-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 2px solid transparent;
+    }
+    .player-box.p2 { justify-content: flex-end; text-align: left; }
+    .player-box.active-p1 { border-color: #34d399; background: rgba(16, 185, 129, 0.16); }
+    .player-box.active-p2 { border-color: #fb7185; background: rgba(244, 63, 94, 0.16); }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .av-1 { background: #10b981; color: #052e16; }
+    .av-2 { background: #f43f5e; color: #fff; }
+
+    .p-name { font-size: 0.72rem; font-weight: 700; color: #cbd5e1; }
+    .p-score { font-size: 1.5rem; font-weight: 900; color: #fff; line-height: 1.1; }
+
+    .timer-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+      min-width: 72px;
+    }
+    .timer-ring {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 4px solid #10b981;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #6ee7b7;
+    }
+    .timer-ring.danger {
+      border-color: #f43f5e;
+      color: #fda4af;
+      background: rgba(136, 19, 55, 0.4);
+    }
+    .turn-lbl {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #6ee7b7;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    /* Meta row & Hearts */
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hearts-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #fda4af;
+    }
+    .hearts-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+
+    /* Inputs */
+    .input-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 560px) {
+      .input-row { flex-direction: column; }
+    }
+
+    .text-input {
+      flex: 1;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1.5px solid rgba(16, 185, 129, 0.45);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+    }
+    .text-input::placeholder { color: #6b7280; }
+    .text-input:focus { border-color: #34d399; }
+
+    /* Career Path */
+    .career-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 22px 14px;
+      min-height: 110px;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 14px;
+    }
+    .club-chip {
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .club-arrow {
+      color: #34d399;
+      font-weight: 900;
+      font-size: 1.2rem;
+    }
+
+    /* Feedback & Waiting */
+    .feedback {
+      padding: 12px 16px;
+      border-radius: 14px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin: 12px 0;
+    }
+    .fb-ok {
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid #34d399;
+      color: #a7f3d0;
+    }
+    .fb-err {
+      background: rgba(244, 63, 94, 0.18);
+      border: 1px solid #fb7185;
+      color: #fecdd3;
+    }
+
+    .wait-box {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      text-align: center;
+      font-weight: 800;
+      margin: 12px 0;
+    }
+
+    .helper-note {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.78rem;
+      color: #9ca3af;
+      text-align: center;
+    }
+
+    /* Wheel */
+    .wheel-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+    }
+    .wheel-holder {
+      position: relative;
+      display: inline-block;
+    }
+    .wheel-pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 22px solid #fbbf24;
+      z-index: 5;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+    }
+    #wheel-canvas {
+      width: 280px;
+      height: 280px;
+      max-width: 78vw;
+      max-height: 78vw;
+      border-radius: 50%;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .opt-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #1f2937;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: right;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: #34d399;
+    }
+    .opt-btn.opt-correct {
+      background: rgba(16, 185, 129, 0.3);
+      border: 2px solid #34d399;
+      color: #d1fae5;
+    }
+    .opt-btn.opt-wrong {
+      background: rgba(244, 63, 94, 0.3);
+      border: 2px solid #fb7185;
+      color: #ffe4e6;
+    }
+
+    /* Football Pitch (Starting XI) */
+    .pitch {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      aspect-ratio: 3 / 4;
+      margin: 12px auto 16px;
+      border-radius: 18px;
+      background: repeating-linear-gradient(
+        180deg,
+        #166534 0%,
+        #166534 10%,
+        #15803d 10%,
+        #15803d 20%
+      );
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), inset 0 0 36px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+    .pitch-midline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      border-top: 2px solid rgba(255, 255, 255, 0.55);
+    }
+    .pitch-circle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.55);
+    }
+    .pitch-box-top, .pitch-box-bot {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 42%;
+      height: 14%;
+      border: 2px solid rgba(255, 255, 255, 0.6);
+    }
+    .pitch-box-top { top: 0; border-top: none; }
+    .pitch-box-bot { bottom: 0; border-bottom: none; }
+
+    .pitch-slot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 5;
+    }
+    .dot-known {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 2.5px solid #fff;
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dot-hidden {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border: 3px solid #fef3c7;
+      color: #050a10;
+      font-size: 1.15rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.85);
+    }
+    .dot-hidden.selected {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #d1fae5;
+      color: #052e16;
+      transform: scale(1.14);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 1);
+    }
+    .dot-solved {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 2.5px solid #ecfdf5;
+      color: #052e16;
+      font-size: 0.9rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .name-tag {
+      margin-top: 3px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(5, 10, 16, 0.9);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .name-tag.tag-hidden { background: #f59e0b; color: #050a10; border-color: #fef3c7; }
+    .name-tag.tag-solved { background: #10b981; color: #052e16; border-color: #d1fae5; }
+
+    /* Emoji Quiz */
+    .emoji-stage {
+      text-align: center;
+      padding: 28px 16px;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 14px;
+    }
+    .emoji-big {
+      font-size: clamp(2.6rem, 9vw, 4rem);
+      letter-spacing: 8px;
+      margin-bottom: 8px;
+    }
+    .emoji-hint {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #d8b4fe;
+    }
+
+    /* Rank It */
+    .rank-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 14px 0;
+    }
+    @media (max-width: 560px) {
+      .rank-grid { grid-template-columns: 1fr; }
+    }
+    .rank-item {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: #1f2937;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.15s, background 0.15s;
+    }
+    .rank-item:hover { border-color: #fb7185; }
+    .rank-item.picked {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: #34d399;
+    }
+    .rank-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: #9ca3af;
+    }
+    .rank-item.picked .rank-num {
+      background: #10b981;
+      color: #052e16;
+      border-color: #d1fae5;
+    }
+
+    .rank-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Winner */
+    .winner-scores {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 18px;
+      margin: 20px 0;
+    }
+    .win-num { font-size: 2.5rem; font-weight: 900; color: #fff; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header (No Sound Button) -->
+  <header class="top-header">
+    <div class="container header-inner">
+      <button type="button" class="brand-btn" onclick="goHome()">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#052e16" stroke-width="2.2">
+            <circle cx="12" cy="12" r="9"/>
+            <polygon points="12,7 15.5,9.5 14.2,13.8 9.8,13.8 8.5,9.5" fill="#052e16"/>
+            <line x1="12" y1="7" x2="12" y2="3"/>
+            <line x1="15.5" y1="9.5" x2="19.5" y2="8"/>
+            <line x1="14.2" y1="13.8" x2="17" y2="18"/>
+            <line x1="9.8" y1="13.8" x2="7" y2="18"/>
+            <line x1="8.5" y1="9.5" x2="4.5" y2="8"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">Sheno Games</span>
+          <span class="brand-sub">تحدي كرة القدم</span>
+        </div>
+      </button>
+
+      <div class="header-actions">
+        <span id="room-header-badge" class="online-pill hidden">
+          <span class="online-dot"></span>
+          <span id="room-header-code">غرفة: ----</span>
+        </span>
+        <button type="button" id="topHomeBtn" class="icon-btn btn-home-top hidden" onclick="goHome()">الرئيسية ↩</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. Home Screen -->
+    <section id="screen-home" class="screen active">
+      <div class="hero">
+        <h1>Sheno Games</h1>
+        <p>اختر لعبتك المفضلة وتحدّ أصدقاءك أونلاين بكود غرفة ⚽</p>
+      </div>
+
+      <div class="games-grid">
+        <button type="button" class="game-card" onclick="selectGame('guess')">
+          <div class="card-top">
+            <div class="card-icon ic-emerald">⏱️</div>
+          </div>
+          <div>
+            <div class="card-title">60 ثانية - خمن اللاعب</div>
+            <div class="card-desc">اعرف اللاعب من مسيرة انتقالاته (سهل • متوسط • صعب) قبل انتهاء الوقت. بدون تخطي!</div>
+          </div>
+          <div class="card-footer t-emerald">
+            <span>دخول اللعبة</span>
+            <span>←</span>
+          </div>
+        </button>
+
+        <button type="button" class="game-card" onclick="selectGame('wheel')">
+          <div class="card-top">
+            <div class="card-icon ic-amber">🎡</div>
+          </div>
+          <div>
+            <div class="card-title">عجلة الحظ</div>
+            <div class="card-desc">لف العجلة وأجب عن أسئلة كرة القدم (سهل 1 • متوسط 2 • صعب 3 نقاط) بدون تكرار.</div>
+          </div>
+          <div class="card-footer t-amber">
+            <span>دخول اللعبة</span>
+            <span>←</span>
+          </div>
+        </button>
+
+        <button type="button" class="game-card" onclick="selectGame('xi')">
+          <div class="card-top">
+            <div class="card-icon ic-sky">📋</div>
+          </div>
+          <div>
+            <div class="card-title">خمن التشكيلة</div>
+            <div class="card-desc">تحدي التشكيلة التاريخية (Starting XI) — أكمل اللاعبين المخفيين على الملعب التفاعلي!</div>
+          </div>
+          <div class="card-footer t-sky">
+            <span>دخول اللعبة</span>
+            <span>←</span>
+          </div>
+        </button>
+
+        <button type="button" class="game-card" onclick="selectGame('emoji')">
+          <div class="card-top">
+            <div class="card-icon ic-purple">🎭</div>
+          </div>
+          <div>
+            <div class="card-title">خمن اللاعب من الإيموجي</div>
+            <div class="card-desc">اعرف اللاعب من رموز الإيموجي والتلميحات قبل انتهاء الـ 60 ثانية!</div>
+          </div>
+          <div class="card-footer t-purple">
+            <span>دخول اللعبة</span>
+            <span>←</span>
+          </div>
+        </button>
+
+        <button type="button" class="game-card span-full" onclick="selectGame('rank')">
+          <div class="card-top">
+            <div class="card-icon ic-rose">📊</div>
+          </div>
+          <div>
+            <div class="card-title">رتبهم (Rank It)</div>
+            <div class="card-desc">رتب 4 لاعبين أو أندية أو منتخبات بدون أي سنوات أو أرقام تكشف الترتيب!</div>
+          </div>
+          <div class="card-footer t-rose">
+            <span>دخول اللعبة</span>
+            <span>←</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. Mode Selection -->
+    <section id="screen-mode" class="screen">
+      <div class="panel panel-narrow">
+        <button type="button" class="btn btn-secondary btn-back" onclick="goHome()">↩ رجوع للرئيسية</button>
+        <div class="t-emerald" style="font-size:0.8rem;font-weight:800;margin-bottom:4px;">اختر وضع اللعب</div>
+        <h2 id="mode-game-title" style="font-size:1.65rem;font-weight:900;margin-bottom:22px;">60 ثانية - خمن اللاعب</h2>
+
+        <button type="button" class="mode-option mode-online" onclick="openOnlineLobby()">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:1.9rem;">🌐</span>
+            <div>
+              <div style="font-size:1.1rem;font-weight:900;">اللعب أونلاين مع صديق (كود غرفة)</div>
+              <div style="font-size:0.8rem;color:#fde68a;">أنشئ غرفة أو ادخل بكود 4 أرقام والعبوا مع بعض مباشرة!</div>
+            </div>
+          </div>
+          <span class="t-amber" style="font-size:1.3rem;font-weight:900;">←</span>
+        </button>
+
+        <button type="button" class="mode-option mode-bot" onclick="startMatch('bot')">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:1.9rem;">🤖</span>
+            <div>
+              <div style="font-size:1.1rem;font-weight:900;">العب ضد الكمبيوتر</div>
+              <div style="font-size:0.8rem;color:#bae6fd;">تحدي سريع وفوري بدون إنترنت</div>
+            </div>
+          </div>
+          <span class="t-sky" style="font-size:1.3rem;font-weight:900;">←</span>
+        </button>
+
+        <button type="button" class="mode-option mode-local" onclick="startMatch('local')">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:1.9rem;">👥</span>
+            <div>
+              <div style="font-size:1.1rem;font-weight:900;">لاعبان على نفس الجهاز</div>
+              <div style="font-size:0.8rem;color:#a7f3d0;">العب أنت وصاحبك بالتبادل (لاعب 1 ضد لاعب 2)</div>
+            </div>
+          </div>
+          <span class="t-emerald" style="font-size:1.3rem;font-weight:900;">←</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2b. Online Room Lobby -->
+    <section id="screen-online" class="screen">
+      <div class="panel panel-narrow">
+        <button type="button" class="btn btn-secondary btn-back" onclick="leaveOnlineAndBack()">↩ رجوع لاختيار الوضع</button>
+        <div class="t-amber" style="font-size:0.8rem;font-weight:800;margin-bottom:4px;">غرفة اللعب أونلاين</div>
+        <h2 id="online-game-title" style="font-size:1.45rem;font-weight:900;margin-bottom:14px;">العب مع صديقك الآن</h2>
+
+        <div id="online-choice-box">
+          <div style="margin-bottom:14px;">
+            <input id="player-nickname" class="text-input" type="text" maxlength="14" placeholder="اكتب اسمك (مثال: شنودة)..." style="text-align:center;">
+          </div>
+
+          <button type="button" class="btn btn-amber" style="width:100%;margin-bottom:16px;" onclick="createOnlineRoom()">إنشاء غرفة جديدة (المضيف) 👑</button>
+
+          <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:16px;">
+            <div style="font-size:0.85rem;color:#9ca3af;font-weight:700;margin-bottom:8px;">أو ادخل كود غرفة صديقك (الضيف):</div>
+            <div class="room-join-row">
+              <input id="join-code-input" class="text-input room-code-input" type="tel" maxlength="4" placeholder="1234" inputmode="numeric">
+              <button type="button" class="btn btn-primary" onclick="joinOnlineRoom()">انضمام ←</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="online-waiting-box" class="hidden">
+          <div style="font-size:0.9rem;color:#9ca3af;font-weight:700;">أرسل رابط الدعوة لصديقك (يدخل معك فوراً بدون كتابة أكواد):</div>
+          <div id="created-room-code" class="room-code-display">----</div>
+          <div id="invite-link-preview" style="font-size:0.75rem;color:#6ee7b7;background:rgba(0,0,0,0.4);padding:10px;border-radius:12px;margin-bottom:12px;word-break:break-all;direction:ltr;"></div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;">
+            <button type="button" class="btn btn-primary" onclick="copyInviteLink()">نسخ رابط الدعوة 🔗</button>
+            <button type="button" class="btn btn-amber" onclick="copyRoomCode()">نسخ الكود 📋</button>
+            <button type="button" class="btn btn-secondary" onclick="leaveOnlineAndBack()">إلغاء الغرفة</button>
+          </div>
+          <div id="copy-feedback" class="hidden" style="color:#6ee7b7;font-size:0.82rem;font-weight:800;margin-top:6px;">تم النسخ بنجاح ✓</div>
+          <div id="online-wait-status" class="room-status">⏳ في انتظار دخول صديقك عبر رابط الدعوة...</div>
+        </div>
+
+        <div id="online-status-msg" class="room-status hidden"></div>
+      </div>
+    </section>
+
+    <!-- 3. Game 1: Guess Player (60s) -->
+    <section id="screen-guess" class="screen">
+      <div class="scoreboard">
+        <div id="guess-p1-box" class="player-box active-p1">
+          <div class="avatar av-1">1</div>
+          <div>
+            <div id="guess-p1-name" class="p-name">لاعب 1</div>
+            <div id="guess-p1-score" class="p-score">0</div>
+          </div>
+        </div>
+        <div class="timer-center">
+          <div id="guess-timer-ring" class="timer-ring"><span id="guess-timer">60</span></div>
+          <div id="guess-turn-label" class="turn-lbl">دور لاعب 1</div>
+        </div>
+        <div id="guess-p2-box" class="player-box p2">
+          <div>
+            <div id="guess-p2-name" class="p-name">لاعب 2</div>
+            <div id="guess-p2-score" class="p-score">0</div>
+          </div>
+          <div class="avatar av-2">2</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="meta-row">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="pill-badge b-emerald">مسيرة الانتقالات</span>
+            <span id="guess-diff-badge" class="pill-badge diff-easy">سهل</span>
+            <span id="guess-hint" style="font-size:0.82rem;color:#cbd5e1;font-weight:700;"></span>
+          </div>
+          <span id="guess-round-counter" style="font-size:0.8rem;color:#9ca3af;font-weight:700;">جولة 1 من 10</span>
+        </div>
+
+        <div class="hearts-bar">
+          <span style="color:#9ca3af;">المحاولات المتبقية:</span>
+          <span id="guess-attempts" class="hearts-pill">❤️❤️❤️ (3)</span>
+        </div>
+
+        <div id="career-path" class="career-box"></div>
+
+        <div id="guess-feedback" class="feedback hidden"></div>
+        <div id="guess-wait-box" class="wait-box hidden"></div>
+
+        <div id="guess-input-area" class="input-row">
+          <input id="guess-input" class="text-input" type="text" autocomplete="off"
+            placeholder="اكتب اسم اللاعب أو جزء من اسمه (عربي أو إنجليزي)..."
+            onkeydown="if(event.key==='Enter'){submitGuess();}">
+          <button type="button" class="btn btn-primary" onclick="submitGuess()">تأكيد ✓</button>
+        </div>
+
+        <div class="helper-note">
+          صحيح = <strong class="t-emerald">+1 نقطة</strong> • لديك <strong class="t-rose">3 محاولات</strong> في كل دور، والوقت يستمر عند الخطأ
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Game 2: Wheel of Fortune -->
+    <section id="screen-wheel" class="screen">
+      <div class="scoreboard">
+        <div id="wheel-p1-box" class="player-box active-p1">
+          <div class="avatar av-1">1</div>
+          <div>
+            <div id="wheel-p1-name" class="p-name">لاعب 1</div>
+            <div id="wheel-p1-score" class="p-score">0</div>
+          </div>
+        </div>
+        <div class="timer-center">
+          <span id="wheel-round-badge" class="pill-badge b-amber">1 / 10</span>
+          <div id="wheel-turn-label" class="turn-lbl">دور لاعب 1</div>
+        </div>
+        <div id="wheel-p2-box" class="player-box p2">
+          <div>
+            <div id="wheel-p2-name" class="p-name">لاعب 2</div>
+            <div id="wheel-p2-score" class="p-score">0</div>
+          </div>
+          <div class="avatar av-2">2</div>
+        </div>
+      </div>
+
+      <div id="wheel-stage" class="panel wheel-wrap">
+        <div class="wheel-holder">
+          <div class="wheel-pointer"></div>
+          <canvas id="wheel-canvas" width="320" height="320"></canvas>
+        </div>
+        <div id="wheel-result-badge" class="pill-badge hidden" style="color:#050a10;font-size:0.95rem;padding:8px 18px;"></div>
+        <button type="button" id="spin-btn" class="btn btn-primary" style="min-width:200px;" onclick="spinWheel()">لف العجلة 🎡</button>
+      </div>
+
+      <div id="question-stage" class="panel hidden">
+        <div class="meta-row">
+          <span id="q-diff-badge" class="pill-badge" style="color:#050a10;">سهل • 1 نقطة</span>
+          <span id="q-round-counter" style="font-size:0.8rem;color:#9ca3af;font-weight:700;">السؤال 1 من 10</span>
+        </div>
+        <h3 id="q-text" style="font-size:1.3rem;font-weight:900;line-height:1.5;"></h3>
+        <div id="q-options" class="options-list"></div>
+        <div id="q-feedback" class="feedback hidden"></div>
+      </div>
+    </section>
+
+    <!-- 5. Game 3: Starting XI -->
+    <section id="screen-xi" class="screen">
+      <div class="scoreboard">
+        <div id="xi-p1-box" class="player-box active-p1">
+          <div class="avatar av-1">1</div>
+          <div>
+            <div id="xi-p1-name" class="p-name">لاعب 1</div>
+            <div id="xi-p1-score" class="p-score">0</div>
+          </div>
+        </div>
+        <div class="timer-center">
+          <div id="xi-timer-ring" class="timer-ring"><span id="xi-timer">60</span></div>
+          <div id="xi-turn-label" class="turn-lbl">دور لاعب 1</div>
+        </div>
+        <div id="xi-p2-box" class="player-box p2">
+          <div>
+            <div id="xi-p2-name" class="p-name">لاعب 2</div>
+            <div id="xi-p2-score" class="p-score">0</div>
+          </div>
+          <div class="avatar av-2">2</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="meta-row">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span id="xi-team-badge" class="pill-badge b-sky">الفريق</span>
+            <span id="xi-year-badge" class="pill-badge b-amber">السنة</span>
+            <span id="xi-formation-badge" class="pill-badge b-emerald">4-3-3</span>
+          </div>
+          <span id="xi-round-counter" style="font-size:0.8rem;color:#9ca3af;font-weight:700;">مباراة 1 من 10</span>
+        </div>
+
+        <div style="text-align:center;margin-bottom:8px;">
+          <h3 id="xi-match-title" style="font-size:1.15rem;font-weight:900;"></h3>
+          <div style="font-size:0.8rem;font-weight:700;color:#6ee7b7;margin-top:2px;">
+            <span id="xi-match-score"></span> • <span id="xi-remaining-count" style="color:#fcd34d;"></span>
+          </div>
+        </div>
+
+        <div class="hearts-bar">
+          <span style="color:#9ca3af;">المحاولات المتبقية:</span>
+          <span id="xi-attempts" class="hearts-pill">❤️❤️❤️ (3)</span>
+        </div>
+
+        <div class="pitch">
+          <div class="pitch-midline"></div>
+          <div class="pitch-circle"></div>
+          <div class="pitch-box-top"></div>
+          <div class="pitch-box-bot"></div>
+          <div id="xi-players-layer"></div>
+        </div>
+
+        <p id="xi-selected-hint" style="text-align:center;font-size:0.82rem;font-weight:800;color:#fcd34d;margin-bottom:8px;">اضغط على أي علامة (?) لاختيار اللاعب</p>
+        <div id="xi-feedback" class="feedback hidden"></div>
+        <div id="xi-wait-box" class="wait-box hidden"></div>
+
+        <div id="xi-input-area" class="input-row">
+          <input id="xi-input" class="text-input" type="text" autocomplete="off"
+            placeholder="اكتب اسم اللاعب المخفي..."
+            onkeydown="if(event.key==='Enter'){submitXIGuess();}">
+          <button type="button" class="btn btn-primary" onclick="submitXIGuess()">تأكيد ✓</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Game 4: Emoji Quiz -->
+    <section id="screen-emoji" class="screen">
+      <div class="scoreboard">
+        <div id="emoji-p1-box" class="player-box active-p1">
+          <div class="avatar av-1">1</div>
+          <div>
+            <div id="emoji-p1-name" class="p-name">لاعب 1</div>
+            <div id="emoji-p1-score" class="p-score">0</div>
+          </div>
+        </div>
+        <div class="timer-center">
+          <div id="emoji-timer-ring" class="timer-ring"><span id="emoji-timer">60</span></div>
+          <div id="emoji-turn-label" class="turn-lbl">دور لاعب 1</div>
+        </div>
+        <div id="emoji-p2-box" class="player-box p2">
+          <div>
+            <div id="emoji-p2-name" class="p-name">لاعب 2</div>
+            <div id="emoji-p2-score" class="p-score">0</div>
+          </div>
+          <div class="avatar av-2">2</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="meta-row">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="pill-badge b-purple">خمن من الإيموجي</span>
+            <span id="emoji-diff-badge" class="pill-badge diff-easy">سهل</span>
+          </div>
+          <span id="emoji-round-counter" style="font-size:0.8rem;color:#9ca3af;font-weight:700;">جولة 1 من 10</span>
+        </div>
+
+        <div class="hearts-bar">
+          <span style="color:#9ca3af;">المحاولات المتبقية:</span>
+          <span id="emoji-attempts" class="hearts-pill">❤️❤️❤️ (3)</span>
+        </div>
+
+        <div class="emoji-stage">
+          <div id="emoji-display" class="emoji-big">🐐 🇦🇷 🔟</div>
+          <div id="emoji-hint" class="emoji-hint"></div>
+        </div>
+
+        <div id="emoji-feedback" class="feedback hidden"></div>
+        <div id="emoji-wait-box" class="wait-box hidden"></div>
+
+        <div id="emoji-input-area" class="input-row">
+          <input id="emoji-input" class="text-input" type="text" autocomplete="off"
+            placeholder="اكتب اسم اللاعب..."
+            onkeydown="if(event.key==='Enter'){submitEmojiGuess();}">
+          <button type="button" class="btn btn-primary" onclick="submitEmojiGuess()">تأكيد ✓</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Game 5: Rank It -->
+    <section id="screen-rank" class="screen">
+      <div class="scoreboard">
+        <div id="rank-p1-box" class="player-box active-p1">
+          <div class="avatar av-1">1</div>
+          <div>
+            <div id="rank-p1-name" class="p-name">لاعب 1</div>
+            <div id="rank-p1-score" class="p-score">0</div>
+          </div>
+        </div>
+        <div class="timer-center">
+          <div id="rank-timer-ring" class="timer-ring"><span id="rank-timer">60</span></div>
+          <div id="rank-turn-label" class="turn-lbl">دور لاعب 1</div>
+        </div>
+        <div id="rank-p2-box" class="player-box p2">
+          <div>
+            <div id="rank-p2-name" class="p-name">لاعب 2</div>
+            <div id="rank-p2-score" class="p-score">0</div>
+          </div>
+          <div class="avatar av-2">2</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="meta-row">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="pill-badge b-rose">رتبهم (Rank It)</span>
+            <span id="rank-diff-badge" class="pill-badge diff-med">متوسط</span>
+          </div>
+          <span id="rank-round-counter" style="font-size:0.8rem;color:#9ca3af;font-weight:700;">جولة 1 من 10</span>
+        </div>
+
+        <h3 id="rank-question" style="font-size:1.25rem;font-weight:900;text-align:center;margin-bottom:6px;"></h3>
+        <p style="font-size:0.8rem;color:#9ca3af;text-align:center;margin-bottom:10px;">اضغط على العناصر بالترتيب الصحيح (اضغط مرة أخرى لإلغاء الاختيار)</p>
+
+        <div class="hearts-bar">
+          <span style="color:#9ca3af;">المحاولات المتبقية:</span>
+          <span id="rank-attempts" class="hearts-pill">❤️❤️❤️ (3)</span>
+        </div>
+
+        <div id="rank-pool" class="rank-grid"></div>
+
+        <div id="rank-feedback" class="feedback hidden"></div>
+        <div id="rank-wait-box" class="wait-box hidden"></div>
+
+        <div id="rank-actions" class="rank-actions">
+          <button type="button" class="btn btn-secondary" onclick="resetRankSelection()">مسح الترتيب ↺</button>
+          <button type="button" id="rank-submit-btn" class="btn btn-primary" onclick="submitRank()" disabled>تأكيد الترتيب ✓</button>
+        </div>
+
+        <div class="helper-note">
+          ترتيب صحيح بالكامل = <strong class="t-emerald">+2 نقطتين</strong> • لديك <strong class="t-rose">3 محاولات</strong> في كل دور
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Winner Screen -->
+    <section id="screen-winner" class="screen">
+      <div class="panel panel-narrow">
+        <div id="winner-emoji" style="font-size:4rem;margin-bottom:8px;">🏆</div>
+        <h2 id="winner-title" style="font-size:2rem;font-weight:900;color:#34d399;margin-bottom:4px;">فوز مستحق!</h2>
+        <p id="winner-sub" style="font-size:0.9rem;color:#9ca3af;">انتهت المباراة</p>
+
+        <div class="winner-scores">
+          <div>
+            <div id="win-p1-name" style="font-size:0.78rem;color:#6ee7b7;font-weight:700;">لاعب 1</div>
+            <div id="win-p1-score" class="win-num">0</div>
+          </div>
+          <span style="font-size:1.8rem;font-weight:900;color:#fbbf24;">-</span>
+          <div>
+            <div id="win-p2-name" style="font-size:0.78rem;color:#fda4af;font-weight:700;">لاعب 2</div>
+            <div id="win-p2-score" class="win-num">0</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <button type="button" id="play-again-btn" class="btn btn-primary" onclick="playAgain()">العب تاني 🔄</button>
+          <button type="button" class="btn btn-secondary" onclick="goHome()">الرئيسية</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ======================================================
+    // PeerJS Direct Online Multiplayer (NO LOGIN REQUIRED)
+    // ======================================================
+    let peer = null;
+    let conn = null;
+    let currentInviteUrl = '';
+
+    function ensurePeerLoaded() {
+      return typeof Peer !== 'undefined';
+    }
+
+    function buildInviteUrl(code, game) {
+      const base = window.location.origin + window.location.pathname;
+      if (base.startsWith('file://') || base === 'null') {
+        return '?room=' + encodeURIComponent(code) + '&game=' + encodeURIComponent(game);
+      }
+      return base + '?room=' + encodeURIComponent(code) + '&game=' + encodeURIComponent(game);
+    }
+
+    // ======================================================
+    // Non-Repeating Question Tracker (localStorage)
+    // ======================================================
+    function getSeen(key) {
+      try {
+        const raw = localStorage.getItem('sheno_seen_' + key);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    function setSeen(key, arr) {
+      try { localStorage.setItem('sheno_seen_' + key, JSON.stringify(arr)); } catch (e) {}
+    }
+
+    function pickUnseenIndices(key, total, count) {
+      let seen = getSeen(key);
+      let avail = [];
+      for (let i = 0; i < total; i++) {
+        if (!seen.includes(i)) avail.push(i);
+      }
+      if (avail.length < count) {
+        seen = [];
+        avail = Array.from({ length: total }, (_, i) => i);
+      }
+      avail.sort(() => Math.random() - 0.5);
+      const picked = avail.slice(0, Math.min(count, total));
+      setSeen(key, seen.concat(picked));
+      return picked;
+    }
+
+    // ======================================================
+    // Shared State & Helpers
+    // ======================================================
+    let selectedGame = 'guess';
+    let playMode = 'bot'; // 'bot' | 'local' | 'online'
+    let myRole = 1;       // 1 = host, 2 = guest
+    let roomCode = null;
+    let p1Name = 'لاعب 1';
+    let p2Name = 'الكمبيوتر';
+    let p1Score = 0;
+    let p2Score = 0;
+    let currentTurn = 1;
+    let currentRound = 1;
+    let maxRounds = 10;
+    let activeTimer = null;
+    let currentTimeLeft = 60;
+    let roundLocked = false;
+    let attemptsLeft = 3;
+
+    let roomState = null; // synced from Firestore when online
+    const BOT_NAMES = ['كابتن شادي', 'الأسطورة', 'المايسترو', 'هداف الدوري', 'ملك الكورة'];
+
+    function stopAllTimers() {
+      if (activeTimer) {
+        clearInterval(activeTimer);
+        activeTimer = null;
+      }
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const el = document.getElementById(id);
+      if (el) el.classList.add('active');
+      const homeBtn = document.getElementById('topHomeBtn');
+      if (homeBtn) homeBtn.classList.toggle('hidden', id === 'screen-home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cleanupRoom() {
+      if (conn) { try { conn.close(); } catch (e) {} conn = null; }
+      if (peer) { try { peer.destroy(); } catch (e) {} peer = null; }
+      roomCode = null;
+      roomState = null;
+      currentInviteUrl = '';
+      const badge = document.getElementById('room-header-badge');
+      if (badge) badge.classList.add('hidden');
+    }
+
+    const GAME_TITLES = {
+      guess: '60 ثانية - خمن اللاعب',
+      wheel: 'عجلة الحظ',
+      xi: 'خمن التشكيلة (Starting XI)',
+      emoji: 'خمن اللاعب من الإيموجي',
+      rank: 'رتبهم (Rank It)'
+    };
+
+    function setOnlineStatus(msg, isError) {
+      const el = document.getElementById('online-status-msg');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'room-status' + (isError ? ' err' : '');
+    }
+
+    window.goHome = function () {
+      stopAllTimers();
+      cleanupRoom();
+      showScreen('screen-home');
+    };
+
+    window.selectGame = function (game) {
+      selectedGame = game;
+      const titleEl = document.getElementById('mode-game-title');
+      if (titleEl) titleEl.textContent = GAME_TITLES[game] || game;
+      showScreen('screen-mode');
+    };
+
+    window.openOnlineLobby = function () {
+      const titleEl = document.getElementById('online-game-title');
+      if (titleEl) titleEl.textContent = GAME_TITLES[selectedGame] || 'العب مع صديقك الآن';
+      document.getElementById('online-choice-box').classList.remove('hidden');
+      document.getElementById('online-waiting-box').classList.add('hidden');
+      document.getElementById('online-status-msg').classList.add('hidden');
+      showScreen('screen-online');
+    };
+
+    window.leaveOnlineAndBack = function () {
+      cleanupRoom();
+      showScreen('screen-mode');
+    };
+
+    window.copyInviteLink = function () {
+      if (!currentInviteUrl) return;
+      const ta = document.createElement('textarea');
+      ta.value = currentInviteUrl;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      const fb = document.getElementById('copy-feedback');
+      fb.textContent = 'تم نسخ رابط الدعوة بنجاح ✓ ابعته لصاحبك على واتساب!';
+      fb.classList.remove('hidden');
+      setTimeout(() => fb.classList.add('hidden'), 2500);
+    };
+
+    window.copyRoomCode = function () {
+      if (!roomCode) return;
+      const ta = document.createElement('textarea');
+      ta.value = roomCode;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      const fb = document.getElementById('copy-feedback');
+      fb.textContent = 'تم نسخ الكود بنجاح ✓';
+      fb.classList.remove('hidden');
+      setTimeout(() => fb.classList.add('hidden'), 2000);
+    };
+
+    function bindPeerConnection(c) {
+      conn = c;
+
+      const handleGuestReady = (guestName) => {
+        if (myRole === 1 && roomState) {
+          roomState.guestName = guestName || 'الضيف';
+          roomState.status = 'playing';
+          roomState.updatedAt = Date.now();
+          sendPeerData({ type: 'state', state: roomState });
+          applyIncomingRoomState(roomState);
+        }
+      };
+
+      conn.on('open', () => {
+        if (myRole === 2) {
+          const nick = (document.getElementById('player-nickname')?.value || '').trim() || 'الضيف';
+          sendPeerData({ type: 'guest_join', name: nick });
+          setTimeout(() => {
+            if (roomState && roomState.status !== 'playing') {
+              sendPeerData({ type: 'guest_join', name: nick });
+            }
+          }, 600);
+        } else if (myRole === 1 && roomState && roomState.status === 'waiting') {
+          handleGuestReady('الضيف');
+        }
+      });
+
+      conn.on('data', (payload) => {
+        if (!payload || typeof payload !== 'object') return;
+        if (payload.type === 'guest_join' && myRole === 1 && roomState) {
+          handleGuestReady(payload.name || 'الضيف');
+        } else if (payload.type === 'state' && payload.state) {
+          applyIncomingRoomState(payload.state);
+        } else if (payload.type === 'patch' && payload.patch && roomState) {
+          roomState = Object.assign({}, roomState, payload.patch, { updatedAt: Date.now() });
+          applyIncomingRoomState(roomState);
+        }
+      });
+      conn.on('close', () => {
+        setOnlineStatus('انقطع اتصال صديقك بالغرفة.', true);
+      });
+      conn.on('error', () => {
+        setOnlineStatus('حدث خطأ في الاتصال المباشر.', true);
+      });
+    }
+
+    function sendPeerData(data) {
+      if (conn && conn.open) {
+        try { conn.send(data); } catch (e) {}
+      }
+    }
+
+    function applyIncomingRoomState(data) {
+      const prevRound = roomState ? roomState.round : -1;
+      const prevStatus = roomState ? roomState.status : '';
+      roomState = data;
+      selectedGame = data.game;
+      p1Name = data.hostName || 'لاعب 1';
+      p2Name = data.guestName || 'لاعب 2';
+      p1Score = data.p1Score || 0;
+      p2Score = data.p2Score || 0;
+      currentTurn = data.turn || 1;
+      currentRound = data.round || 1;
+      maxRounds = data.maxRounds || 10;
+      attemptsLeft = data.attemptsLeft !== undefined ? data.attemptsLeft : 3;
+
+      if (data.status === 'playing') {
+        if (prevStatus !== 'playing' || prevRound !== data.round) {
+          renderActiveOnlineRound(data);
+        } else {
+          syncOnlineUI(data);
+        }
+      } else if (data.status === 'finished') {
+        showWinner();
+      }
+    }
+
+    window.createOnlineRoom = function () {
+      if (!ensurePeerLoaded()) {
+        setOnlineStatus('⚠️ تأكد من اتصالك بالإنترنت لتحميل خدمة الروابط المباشرة (PeerJS).', true);
+        return;
+      }
+      cleanupRoom();
+      const nick = (document.getElementById('player-nickname').value || '').trim() || 'المضيف';
+      const code = String(Math.floor(1000 + Math.random() * 9000));
+      const peerId = 'sheno-' + code;
+      roomCode = code;
+      myRole = 1;
+      playMode = 'online';
+      p1Name = nick;
+      p2Name = 'في الانتظار...';
+
+      const deck = buildGameDeck(selectedGame);
+      roomState = {
+        code,
+        game: selectedGame,
+        status: 'waiting',
+        hostName: nick,
+        guestName: '',
+        p1Score: 0,
+        p2Score: 0,
+        turn: 1,
+        round: 1,
+        maxRounds: deck.maxRounds,
+        attemptsLeft: 3,
+        deckIndices: deck.indices,
+        feedback: null,
+        xiSolved: [],
+        wheelAngle: 0,
+        wheelSliceIdx: -1,
+        wheelStage: 'spin',
+        updatedAt: Date.now()
+      };
+
+      setOnlineStatus('جاري إنشاء رابط الدعوة المباشر...', false);
+      try {
+        peer = new Peer(peerId);
+        peer.on('open', () => {
+          currentInviteUrl = buildInviteUrl(code, selectedGame);
+          document.getElementById('created-room-code').textContent = code;
+          document.getElementById('invite-link-preview').textContent = currentInviteUrl;
+          document.getElementById('online-choice-box').classList.add('hidden');
+          document.getElementById('online-waiting-box').classList.remove('hidden');
+          document.getElementById('online-status-msg').classList.add('hidden');
+          document.getElementById('room-header-code').textContent = 'غرفة: ' + code;
+          document.getElementById('room-header-badge').classList.remove('hidden');
+        });
+        peer.on('connection', (c) => {
+          bindPeerConnection(c);
+        });
+        peer.on('error', () => {
+          setOnlineStatus('تعذر إنشاء الغرفة هنا. اللعب أونلاين يعمل بشكل كامل عند فتح رابط موقعك على GitHub Pages!', true);
+        });
+      } catch (e) {
+        setOnlineStatus('⚠️ الاتصال المباشر (WebSocket) غير مسموح به داخل نافذة المعاينة. جرب اللعب ضد الكمبيوتر أو افتح رابط موقعك على GitHub Pages للعب أونلاين.', true);
+      }
+    };
+
+    let localDeck = [];
+
+    function getGamePoolSize(game) {
+      if (game === 'guess') return PLAYERS_DB.length;
+      if (game === 'wheel') return TRIVIA_ALL.length;
+      if (game === 'xi') return XI_MATCHES_DB.length;
+      if (game === 'emoji') return EMOJI_DB.length;
+      if (game === 'rank') return RANK_DB.length;
+      return PLAYERS_DB.length;
+    }
+
+    function buildGameDeck(game) {
+      const total = getGamePoolSize(game);
+      const rounds = Math.min(10, total);
+      const indices = pickUnseenIndices(game, total, rounds);
+      return { maxRounds: rounds, indices };
+    }
+
+    function isMyTurn() {
+      if (playMode === 'local') return true;
+      if (playMode === 'bot') return currentTurn === 1;
+      return currentTurn === myRole;
+    }
+
+    function diffBadgeClass(d) {
+      if (d === 'easy' || d === 'سهل') return 'pill-badge diff-easy';
+      if (d === 'hard' || d === 'صعب') return 'pill-badge diff-hard';
+      return 'pill-badge diff-med';
+    }
+    function diffLabel(d) {
+      if (d === 'easy' || d === 'سهل') return 'سهل';
+      if (d === 'hard' || d === 'صعب') return 'صعب';
+      return 'متوسط';
+    }
+
+    function renderHearts(elId, left) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      let s = '';
+      for (let i = 0; i < 3; i++) s += (i < left) ? '❤️' : '🖤';
+      el.textContent = s + ' (' + left + ')';
+    }
+
+    function normalizeArabic(str) {
+      return (str || '').toLowerCase().trim()
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/ـ/g, '')
+        .replace(/[\u064B-\u0652]/g, '')
+        .replace(/\s+/g, ' ');
+    }
+
+    function isMatch(userInput, playerObj) {
+      const u = normalizeArabic(userInput);
+      if (!u || u.length < 2) return false;
+      const targets = [playerObj.nameAr].concat(playerObj.aliases || []);
+      const uWords = u.split(' ').filter(w => w.length >= 3);
+      return targets.some(raw => {
+        const t = normalizeArabic(raw);
+        if (!t) return false;
+        if (u === t) return true;
+        if (u.length >= 3 && (t.includes(u) || u.includes(t))) return true;
+        const tWords = t.split(' ').filter(w => w.length >= 3);
+        return uWords.some(uw => tWords.some(tw => tw === uw || tw.includes(uw) || uw.includes(tw)));
+      });
+    }
+
+    function updateTurnBoxes(prefix) {
+      document.getElementById(prefix + '-p1-name').textContent = p1Name;
+      document.getElementById(prefix + '-p2-name').textContent = p2Name;
+      document.getElementById(prefix + '-p1-score').textContent = p1Score;
+      document.getElementById(prefix + '-p2-score').textContent = p2Score;
+      const b1 = document.getElementById(prefix + '-p1-box');
+      const b2 = document.getElementById(prefix + '-p2-box');
+      const lbl = document.getElementById(prefix + '-turn-label');
+      if (currentTurn === 1) {
+        b1.className = 'player-box active-p1';
+        b2.className = 'player-box p2';
+        lbl.textContent = 'دور ' + p1Name;
+      } else {
+        b1.className = 'player-box';
+        b2.className = 'player-box p2 active-p2';
+        lbl.textContent = 'دور ' + p2Name;
+      }
+    }
+
+    function startCountdown(timerElId, ringElId, onTimeout) {
+      stopAllTimers();
+      currentTimeLeft = 60;
+      const tEl = document.getElementById(timerElId);
+      const ring = document.getElementById(ringElId);
+      tEl.textContent = currentTimeLeft;
+      ring.className = 'timer-ring';
+      activeTimer = setInterval(() => {
+        currentTimeLeft--;
+        tEl.textContent = Math.max(0, currentTimeLeft);
+        if (currentTimeLeft <= 10) ring.className = 'timer-ring danger';
+        if (currentTimeLeft <= 0) {
+          stopAllTimers();
+          if (isMyTurn()) onTimeout();
+        }
+      }, 1000);
+    }
+
+    function showWinner() {
+      stopAllTimers();
+      document.getElementById('win-p1-name').textContent = p1Name;
+      document.getElementById('win-p2-name').textContent = p2Name;
+      document.getElementById('win-p1-score').textContent = p1Score;
+      document.getElementById('win-p2-score').textContent = p2Score;
+
+      const emoji = document.getElementById('winner-emoji');
+      const title = document.getElementById('winner-title');
+      const sub = document.getElementById('winner-sub');
+
+      if (p1Score > p2Score) {
+        emoji.textContent = '🏆';
+        title.textContent = 'فاز ' + p1Name + '!';
+        title.style.color = '#34d399';
+        sub.textContent = 'مبروك الفوز في Sheno Games';
+      } else if (p2Score > p1Score) {
+        emoji.textContent = '🏆';
+        title.textContent = 'فاز ' + p2Name + '!';
+        title.style.color = '#fb7185';
+        sub.textContent = 'منافسة رائعة!';
+      } else {
+        emoji.textContent = '🤝';
+        title.textContent = 'تعادل مثير!';
+        title.style.color = '#fbbf24';
+        sub.textContent = 'أداء متكافئ بين اللاعبين';
+      }
+      const btn = document.getElementById('play-again-btn');
+      if (playMode === 'online' && myRole === 2) {
+        btn.disabled = true;
+        btn.textContent = 'انتظار المضيف لبدء جولة جديدة...';
+      } else {
+        btn.disabled = false;
+        btn.textContent = 'العب تاني 🔄';
+      }
+      showScreen('screen-winner');
+    }
+
+    // ======================================================
+    // DATABASE 1: 84 Footballers (Easy / Medium / Hard)
+    // ======================================================
+    const PLAYERS_DB = [
+      // EASY
+      { diff: 'easy', nameAr: 'ليونيل ميسي', aliases: ['ميسي', 'ليو', 'messi'], clubs: ['برشلونة', 'باريس سان جيرمان', 'إنتر ميامي'], hint: 'أرجنتيني - أسطورة الكرة الذهبية' },
+      { diff: 'easy', nameAr: 'كريستيانو رونالدو', aliases: ['رونالدو', 'كريستيانو', 'الدون', 'ronaldo'], clubs: ['سبورتينغ لشبونة', 'مانشستر يونايتد', 'ريال مدريد', 'يوفنتوس', 'النصر'], hint: 'برتغالي - الهداف التاريخي' },
+      { diff: 'easy', nameAr: 'محمد صلاح', aliases: ['صلاح', 'مو صلاح', 'salah'], clubs: ['المقاولون العرب', 'بازل', 'تشيلسي', 'فيورنتينا', 'روما', 'ليفربول'], hint: 'مصري - فخر العرب' },
+      { diff: 'easy', nameAr: 'نيمار', aliases: ['نيمار جونيور', 'neymar'], clubs: ['سانتوس', 'برشلونة', 'باريس سان جيرمان', 'الهلال'], hint: 'برازيلي - جناح مهاري' },
+      { diff: 'easy', nameAr: 'كيليان مبابي', aliases: ['مبابي', 'كيليان', 'mbappe'], clubs: ['موناكو', 'باريس سان جيرمان', 'ريال مدريد'], hint: 'فرنسي - سرعة خارقة' },
+      { diff: 'easy', nameAr: 'كريم بنزيما', aliases: ['بنزيما', 'بنزيمة', 'benzema'], clubs: ['ليون', 'ريال مدريد', 'الاتحاد'], hint: 'فرنسي - الحكومة' },
+      { diff: 'easy', nameAr: 'رياض محرز', aliases: ['محرز', 'mahrez'], clubs: ['لوهافر', 'ليستر سيتي', 'مانشستر سيتي', 'الأهلي'], hint: 'جزائري - ساحر العرب' },
+      { diff: 'easy', nameAr: 'إرلينغ هالاند', aliases: ['هالاند', 'haaland'], clubs: ['مولده', 'سالزبورغ', 'دورتموند', 'مانشستر سيتي'], hint: 'نرويجي - ماكينة أهداف' },
+      { diff: 'easy', nameAr: 'روبرت ليفاندوفسكي', aliases: ['ليفاندوفسكي', 'ليفا', 'lewandowski'], clubs: ['ليخ بوزنان', 'دورتموند', 'بايرن ميونخ', 'برشلونة'], hint: 'بولندي - مهاجم قناص' },
+      { diff: 'easy', nameAr: 'لوكا مودريتش', aliases: ['مودريتش', 'modric'], clubs: ['دينامو زغرب', 'توتنهام', 'ريال مدريد'], hint: 'كرواتي - مايسترو الوسط' },
+      { diff: 'easy', nameAr: 'كيفين دي بروين', aliases: ['دي بروين', 'de bruyne'], clubs: ['جينك', 'تشيلسي', 'فولفسبورغ', 'مانشستر سيتي'], hint: 'بلجيكي - صانع ألعاب' },
+      { diff: 'easy', nameAr: 'زلاتان إبراهيموفيتش', aliases: ['إبراهيموفيتش', 'زلاتان', 'ibrahimovic'], clubs: ['أياكس', 'يوفنتوس', 'إنتر', 'برشلونة', 'ميلان', 'باريس', 'مان يونايتد'], hint: 'سويدي - السلطان' },
+      { diff: 'easy', nameAr: 'لويس سواريز', aliases: ['سواريز', 'suarez'], clubs: ['أياكس', 'ليفربول', 'برشلونة', 'أتلتيكو مدريد', 'إنتر ميامي'], hint: 'أوروغواياني - قناص' },
+      { diff: 'easy', nameAr: 'سيرخيو راموس', aliases: ['راموس', 'ramos'], clubs: ['إشبيلية', 'ريال مدريد', 'باريس سان جيرمان'], hint: 'إسباني - مدافع هداف' },
+      { diff: 'easy', nameAr: 'أندريس إنييستا', aliases: ['إنييستا', 'انيستا', 'iniesta'], clubs: ['برشلونة', 'فيسيل كوبي'], hint: 'إسباني - الرسام' },
+      { diff: 'easy', nameAr: 'تشافي هيرنانديز', aliases: ['تشافي', 'xavi'], clubs: ['برشلونة', 'السد'], hint: 'إسباني - أسطورة الوسط' },
+      { diff: 'easy', nameAr: 'إيدين هازارد', aliases: ['هازارد', 'hazard'], clubs: ['ليل', 'تشيلسي', 'ريال مدريد'], hint: 'بلجيكي - نجم تشيلسي السابق' },
+      { diff: 'easy', nameAr: 'ساديو ماني', aliases: ['ماني', 'mane'], clubs: ['سالزبورغ', 'ساوثهامبتون', 'ليفربول', 'بايرن ميونخ', 'النصر'], hint: 'سنغالي - جناح سريع' },
+      { diff: 'easy', nameAr: 'أشرف حكيمي', aliases: ['حكيمي', 'hakimi'], clubs: ['ريال مدريد', 'دورتموند', 'إنتر ميلان', 'باريس سان جيرمان'], hint: 'مغربي - ظهير أيمن طائر' },
+      { diff: 'easy', nameAr: 'هاري كين', aliases: ['كين', 'kane'], clubs: ['توتنهام', 'بايرن ميونخ'], hint: 'إنجليزي - هداف توتنهام' },
+      { diff: 'easy', nameAr: 'فينيسيوس جونيور', aliases: ['فينيسيوس', 'فيني', 'vinicius'], clubs: ['فلامنغو', 'ريال مدريد'], hint: 'برازيلي - جناح ريال مدريد' },
+      { diff: 'easy', nameAr: 'جود بيلينجهام', aliases: ['بيلينجهام', 'bellingham'], clubs: ['برمنغهام', 'دورتموند', 'ريال مدريد'], hint: 'إنجليزي - نجم الوسط' },
+      { diff: 'easy', nameAr: 'رونالدينيو', aliases: ['ronaldinho'], clubs: ['غريميو', 'باريس سان جيرمان', 'برشلونة', 'ميلان'], hint: 'برازيلي - ساحر كرة القدم' },
+      { diff: 'easy', nameAr: 'أبو تريكة', aliases: ['محمد أبو تريكة', 'ابوتريكة', 'تريكة'], clubs: ['الترسانة', 'الأهلي', 'بني ياس'], hint: 'مصري - أمير القلوب' },
+      { diff: 'easy', nameAr: 'عمر مرموش', aliases: ['مرموش', 'marmoush'], clubs: ['وادي دجلة', 'فولفسبورغ', 'شتوتغارت', 'فرانكفورت', 'مانشستر سيتي'], hint: 'مصري - نجم هجومي' },
+      { diff: 'easy', nameAr: 'توني كروس', aliases: ['كروس', 'kroos'], clubs: ['بايرن ميونخ', 'ليفركوزن', 'ريال مدريد'], hint: 'ألماني - مهندس التمريرات' },
+      { diff: 'easy', nameAr: 'جاريث بيل', aliases: ['بيل', 'bale'], clubs: ['ساوثهامبتون', 'توتنهام', 'ريال مدريد'], hint: 'ويلزي - نجم الركلات المقصية' },
+      { diff: 'easy', nameAr: 'أنخيل دي ماريا', aliases: ['دي ماريا', 'di maria'], clubs: ['بنفيكا', 'ريال مدريد', 'مان يونايتد', 'باريس', 'يوفنتوس'], hint: 'أرجنتيني - بطل النهائيات' },
+      // MEDIUM
+      { diff: 'medium', nameAr: 'تيري هنري', aliases: ['هنري', 'henry'], clubs: ['موناكو', 'يوفنتوس', 'أرسنال', 'برشلونة'], hint: 'فرنسي - الغزال' },
+      { diff: 'medium', nameAr: 'ديدييه دروغبا', aliases: ['دروغبا', 'drogba'], clubs: ['غانغون', 'مارسيليا', 'تشيلسي', 'غلطة سراي'], hint: 'إيفواري - أسطورة تشيلسي' },
+      { diff: 'medium', nameAr: 'صامويل إيتو', aliases: ['إيتو', 'etoo'], clubs: ['مايوركا', 'برشلونة', 'إنتر ميلان', 'تشيلسي'], hint: 'كاميروني - قناص الثلاثيات' },
+      { diff: 'medium', nameAr: 'أندريا بيرلو', aliases: ['بيرلو', 'pirlo'], clubs: ['بريشيا', 'إنتر', 'ميلان', 'يوفنتوس'], hint: 'إيطالي - المايسترو' },
+      { diff: 'medium', nameAr: 'كاكا', aliases: ['ريكاردو كاكا', 'kaka'], clubs: ['ساو باولو', 'ميلان', 'ريال مدريد'], hint: 'برازيلي - آخر كرة ذهبية قبل الثنائي' },
+      { diff: 'medium', nameAr: 'زين الدين زيدان', aliases: ['زيدان', 'زيزو', 'zidane'], clubs: ['كان', 'بوردو', 'يوفنتوس', 'ريال مدريد'], hint: 'فرنسي - أسطورة الوسط' },
+      { diff: 'medium', nameAr: 'رونالدو الظاهرة', aliases: ['الظاهرة', 'رونالدو البرازيلي', 'r9'], clubs: ['كروزيرو', 'آيندهوفن', 'برشلونة', 'إنتر', 'ريال مدريد', 'ميلان'], hint: 'برازيلي - الظاهرة' },
+      { diff: 'medium', nameAr: 'ستيفن جيرارد', aliases: ['جيرارد', 'gerrard'], clubs: ['ليفربول', 'لوس أنجلوس غالاكسي'], hint: 'إنجليزي - قائد الريدز' },
+      { diff: 'medium', nameAr: 'فرانك لامبارد', aliases: ['لامبارد', 'lampard'], clubs: ['وست هام', 'تشيلسي', 'مانشستر سيتي'], hint: 'إنجليزي - هداف تشيلسي التاريخي' },
+      { diff: 'medium', nameAr: 'واين روني', aliases: ['روني', 'rooney'], clubs: ['إيفرتون', 'مانشستر يونايتد'], hint: 'إنجليزي - الفتى الذهبي' },
+      { diff: 'medium', nameAr: 'مسعود أوزيل', aliases: ['أوزيل', 'ozil'], clubs: ['شالكه', 'فيردر بريمن', 'ريال مدريد', 'أرسنال'], hint: 'ألماني - ملك الأسيست' },
+      { diff: 'medium', nameAr: 'ديفيد بيكهام', aliases: ['بيكهام', 'beckham'], clubs: ['مانشستر يونايتد', 'ريال مدريد', 'ميلان', 'باريس'], hint: 'إنجليزي - ملك العرضيات' },
+      { diff: 'medium', nameAr: 'أريين روبن', aliases: ['روبن', 'robben'], clubs: ['آيندهوفن', 'تشيلسي', 'ريال مدريد', 'بايرن ميونخ'], hint: 'هولندي - القطع للداخل والتسديد' },
+      { diff: 'medium', nameAr: 'فرانك ريبيري', aliases: ['ريبيري', 'ribery'], clubs: ['ميتز', 'مارسيليا', 'بايرن ميونخ', 'فيورنتينا'], hint: 'فرنسي - أسطورة البافاري' },
+      { diff: 'medium', nameAr: 'أنطوان غريزمان', aliases: ['غريزمان', 'griezmann'], clubs: ['ريال سوسيداد', 'أتلتيكو مدريد', 'برشلونة'], hint: 'فرنسي - نجم أتلتيكو' },
+      { diff: 'medium', nameAr: 'سيرخيو أغويرو', aliases: ['أغويرو', 'كون أغويرو', 'aguero'], clubs: ['إنديبندينتي', 'أتلتيكو مدريد', 'مانشستر سيتي', 'برشلونة'], hint: 'أرجنتيني - هدف الدقيقة 93:20' },
+      { diff: 'medium', nameAr: 'يايا توريه', aliases: ['توريه', 'yaya toure'], clubs: ['موناكو', 'برشلونة', 'مانشستر سيتي'], hint: 'إيفواري - دبابة الوسط' },
+      { diff: 'medium', nameAr: 'إيكر كاسياس', aliases: ['كاسياس', 'casillas'], clubs: ['ريال مدريد', 'بورتو'], hint: 'إسباني - القديس' },
+      { diff: 'medium', nameAr: 'جانلويجي بوفون', aliases: ['بوفون', 'buffon'], clubs: ['بارما', 'يوفنتوس', 'باريس سان جيرمان'], hint: 'إيطالي - العنكبوت' },
+      { diff: 'medium', nameAr: 'مانويل نوير', aliases: ['نوير', 'neuer'], clubs: ['شالكه', 'بايرن ميونخ'], hint: 'ألماني - الحارس الليبرو' },
+      { diff: 'medium', nameAr: 'روبن فان بيرسي', aliases: ['فان بيرسي', 'van persie'], clubs: ['فينورد', 'أرسنال', 'مانشستر يونايتد'], hint: 'هولندي - الهولندي الطائر' },
+      { diff: 'medium', nameAr: 'فرناندو توريس', aliases: ['توريس', 'النينو', 'torres'], clubs: ['أتلتيكو مدريد', 'ليفربول', 'تشيلسي', 'ميلان'], hint: 'إسباني - النينو' },
+      { diff: 'medium', nameAr: 'ديفيد فيا', aliases: ['فيا', 'villa'], clubs: ['سرقسطة', 'فالنسيا', 'برشلونة', 'أتلتيكو مدريد'], hint: 'إسباني - الهداف التاريخي' },
+      { diff: 'medium', nameAr: 'سيسك فابريغاس', aliases: ['فابريغاس', 'fabregas'], clubs: ['أرسنال', 'برشلونة', 'تشيلسي', 'موناكو'], hint: 'إسباني - صانع ألعاب' },
+      { diff: 'medium', nameAr: 'كارلوس تيفيز', aliases: ['تيفيز', 'tevez'], clubs: ['بوكا جونيورز', 'وست هام', 'مان يونايتد', 'مان سيتي', 'يوفنتوس'], hint: 'أرجنتيني - الأباتشي' },
+      { diff: 'medium', nameAr: 'راداميل فالكاو', aliases: ['فالكاو', 'falcao'], clubs: ['ريفر بليت', 'بورتو', 'أتلتيكو مدريد', 'موناكو', 'مان يونايتد'], hint: 'كولومبي - النمر' },
+      { diff: 'medium', nameAr: 'خاميس رودريغيز', aliases: ['خاميس', 'james'], clubs: ['بورتو', 'موناكو', 'ريال مدريد', 'بايرن ميونخ', 'إيفرتون'], hint: 'كولومبي - هداف مونديال 2014' },
+      { diff: 'medium', nameAr: 'فيليب كوتينيو', aliases: ['كوتينيو', 'coutinho'], clubs: ['إنتر ميلان', 'ليفربول', 'برشلونة', 'بايرن ميونخ', 'أستون فيلا'], hint: 'برازيلي - الساحر الصغير' },
+      // HARD
+      { diff: 'hard', nameAr: 'غابرييل باتيستوتا', aliases: ['باتيستوتا', 'باتيغول', 'batistuta'], clubs: ['بوكا جونيورز', 'فيورنتينا', 'روما', 'إنتر ميلان'], hint: 'أرجنتيني - باتيغول' },
+      { diff: 'hard', nameAr: 'روي كوستا', aliases: ['rui costa'], clubs: ['بنفيكا', 'فيورنتينا', 'ميلان'], hint: 'برتغالي - مايسترو ميلان وفيورنتينا' },
+      { diff: 'hard', nameAr: 'ويسلي شنايدر', aliases: ['شنايدر', 'sneijder'], clubs: ['أياكس', 'ريال مدريد', 'إنتر ميلان', 'غلطة سراي'], hint: 'هولندي - بطل ثلاثية 2010' },
+      { diff: 'hard', nameAr: 'روبرتو باجيو', aliases: ['باجيو', 'baggio'], clubs: ['فيورنتينا', 'يوفنتوس', 'ميلان', 'إنتر', 'بريشيا'], hint: 'إيطالي - ذيل الحصان الإلهي' },
+      { diff: 'hard', nameAr: 'فرناندو ريدوندو', aliases: ['ريدوندو', 'redondo'], clubs: ['تينيريفي', 'ريال مدريد', 'ميلان'], hint: 'أرجنتيني - أمير الوسط الأنيق' },
+      { diff: 'hard', nameAr: 'ريفالدو', aliases: ['rivaldo'], clubs: ['ديبورتيفو لاكورونيا', 'برشلونة', 'ميلان', 'أولمبياكوس'], hint: 'برازيلي - كرة ذهبية 1999' },
+      { diff: 'hard', nameAr: 'لويس فيغو', aliases: ['فيغو', 'figo'], clubs: ['سبورتينغ لشبونة', 'برشلونة', 'ريال مدريد', 'إنتر ميلان'], hint: 'برتغالي - الانتقال المثير للجدل' },
+      { diff: 'hard', nameAr: 'بافيل نيدفيد', aliases: ['نيدفيد', 'nedved'], clubs: ['سبارتا براغ', 'لاتسيو', 'يوفنتوس'], hint: 'تشيكي - السهم الأشقر' },
+      { diff: 'hard', nameAr: 'أندري شيفتشينكو', aliases: ['شيفتشينكو', 'شيفا', 'shevchenko'], clubs: ['دينامو كييف', 'ميلان', 'تشيلسي'], hint: 'أوكراني - أسطورة ميلان' },
+      { diff: 'hard', nameAr: 'ديفيد تريزيغيه', aliases: ['تريزيغيه', 'trezeguet'], clubs: ['موناكو', 'يوفنتوس', 'هيركوليس'], hint: 'فرنسي - هدف يورو 2000 الذهبي' },
+      { diff: 'hard', nameAr: 'أليساندرو ديل بييرو', aliases: ['ديل بييرو', 'del piero'], clubs: ['بادوفا', 'يوفنتوس', 'سيدني'], hint: 'إيطالي - بينتوريكيو' },
+      { diff: 'hard', nameAr: 'فرانشيسكو توتي', aliases: ['توتي', 'totti'], clubs: ['روما'], hint: 'إيطالي - ملك روما' },
+      { diff: 'hard', nameAr: 'باولو مالديني', aliases: ['مالديني', 'maldini'], clubs: ['ميلان'], hint: 'إيطالي - أسطورة الدفاع' },
+      { diff: 'hard', nameAr: 'دينيس بيركامب', aliases: ['بيركامب', 'bergkamp'], clubs: ['أياكس', 'إنتر ميلان', 'أرسنال'], hint: 'هولندي - الهولندي غير الطائر' },
+      { diff: 'hard', nameAr: 'مايكل أوين', aliases: ['أوين', 'owen'], clubs: ['ليفربول', 'ريال مدريد', 'نيوكاسل', 'مانشستر يونايتد'], hint: 'إنجليزي - كرة ذهبية 2001' },
+      { diff: 'hard', nameAr: 'خورخي فالدانو', aliases: ['فالدانو', 'valdano'], clubs: ['ألافيس', 'سرقسطة', 'ريال مدريد'], hint: 'أرجنتيني - بطل 86' },
+      { diff: 'hard', nameAr: 'كلارنس سيدورف', aliases: ['سيدورف', 'seedorf'], clubs: ['أياكس', 'سامبدوريا', 'ريال مدريد', 'إنتر', 'ميلان'], hint: 'هولندي - فاز بالأبطال مع 3 أندية' },
+      { diff: 'hard', nameAr: 'إدغار دافيدز', aliases: ['دافيدز', 'davids'], clubs: ['أياكس', 'ميلان', 'يوفنتوس', 'برشلونة', 'إنتر', 'توتنهام'], hint: 'هولندي - النظارات الشهيرة' },
+      { diff: 'hard', nameAr: 'هرنان كريسبو', aliases: ['كريسبو', 'crespo'], clubs: ['ريفر بليت', 'بارما', 'لاتسيو', 'إنتر', 'تشيلسي', 'ميلان'], hint: 'أرجنتيني - قناص الكالتشيو' },
+      { diff: 'hard', nameAr: 'خوان رومان ريكيلمي', aliases: ['ريكيلمي', 'riquelme'], clubs: ['بوكا جونيورز', 'برشلونة', 'فياريال'], hint: 'أرجنتيني - آخر رقم 10 تقليدي' },
+      { diff: 'hard', nameAr: 'غابرييل هاينزه', aliases: ['هاينزه', 'heinze'], clubs: ['بلد الوليد', 'باريس', 'مان يونايتد', 'ريال مدريد', 'روما'], hint: 'أرجنتيني - مدافع مقاتل' },
+      { diff: 'hard', nameAr: 'دييغو فورلان', aliases: ['فورلان', 'forlan'], clubs: ['مانشستر يونايتد', 'فياريال', 'أتلتيكو مدريد', 'إنتر'], hint: 'أوروغواياني - أفضل لاعب بمونديال 2010' },
+      { diff: 'hard', nameAr: 'ميروسلاف كلوزة', aliases: ['كلوزة', 'klose'], clubs: ['كايزرسلاوترن', 'فيردر بريمن', 'بايرن ميونخ', 'لاتسيو'], hint: 'ألماني - الهداف التاريخي لكأس العالم' },
+      { diff: 'hard', nameAr: 'دافور سوكر', aliases: ['سوكر', 'suker'], clubs: ['إشبيلية', 'ريال مدريد', 'أرسنال', 'وست هام'], hint: 'كرواتي - هداف مونديال 98' },
+      { diff: 'hard', nameAr: 'هريستو ستويتشكوف', aliases: ['ستويتشكوف', 'stoichkov'], clubs: ['سيسكا صوفيا', 'برشلونة', 'بارما'], hint: 'بلغاري - كرة ذهبية 1994' },
+      { diff: 'hard', nameAr: 'ماركو فان باستن', aliases: ['فان باستن', 'van basten'], clubs: ['أياكس', 'ميلان'], hint: 'هولندي - 3 كرات ذهبية' },
+      { diff: 'hard', nameAr: 'رود خوليت', aliases: ['خوليت', 'gullit'], clubs: ['آيندهوفن', 'ميلان', 'سامبدوريا', 'تشيلسي'], hint: 'هولندي - التوليب الأسود' },
+      { diff: 'hard', nameAr: 'ليليان تورام', aliases: ['تورام', 'thuram'], clubs: ['موناكو', 'بارما', 'يوفنتوس', 'برشلونة'], hint: 'فرنسي - بطل العالم 1998' },
+      // EXTRA BATCH
+      { diff: 'easy', nameAr: 'لامين يامال', aliases: ['يامال', 'لامين', 'yamal'], clubs: ['برشلونة'], hint: 'إسباني - موهبة لا ماسيا' },
+      { diff: 'easy', nameAr: 'بوكايو ساكا', aliases: ['ساكا', 'saka'], clubs: ['أرسنال'], hint: 'إنجليزي - نجم المدفعجية' },
+      { diff: 'easy', nameAr: 'محمد النني', aliases: ['النني', 'elneny'], clubs: ['المقاولون العرب', 'بازل', 'أرسنال', 'بشكتاش', 'الجزيرة'], hint: 'مصري - لاعب وسط مقاتل' },
+      { diff: 'easy', nameAr: 'أحمد سيد زيزو', aliases: ['زيزو', 'احمد زيزو', 'zizo'], clubs: ['ليرس', 'ناسيونال', 'موريرينسي', 'الزمالك'], hint: 'مصري - نجم الزمالك' },
+      { diff: 'easy', nameAr: 'أندريه أونانا', aliases: ['أونانا', 'onana'], clubs: ['أياكس', 'إنتر ميلان', 'مانشستر يونايتد'], hint: 'كاميروني - حارس مرمى' },
+      { diff: 'easy', nameAr: 'تيبو كورتوا', aliases: ['كورتوا', 'courtois'], clubs: ['جينك', 'أتلتيكو مدريد', 'تشيلسي', 'ريال مدريد'], hint: 'بلجيكي - حارس عملاق' },
+      { diff: 'easy', nameAr: 'ماركوس راشفورد', aliases: ['راشفورد', 'rashford'], clubs: ['مانشستر يونايتد', 'أستون فيلا'], hint: 'إنجليزي - مهاجم سريع' },
+      { diff: 'medium', nameAr: 'برونو فيرنانديز', aliases: ['برونو', 'bruno'], clubs: ['أودينيزي', 'سامبدوريا', 'سبورتينغ لشبونة', 'مانشستر يونايتد'], hint: 'برتغالي - قائد الشياطين' },
+      { diff: 'medium', nameAr: 'كاسيميرو', aliases: ['casemiro'], clubs: ['ساو باولو', 'ريال مدريد', 'بورتو', 'مانشستر يونايتد'], hint: 'برازيلي - دبابه الوسط' },
+      { diff: 'medium', nameAr: 'تياغو سيلفا', aliases: ['تياغو', 'سيلفا', 'thiago silva'], clubs: ['فلومينينسي', 'ميلان', 'باريس سان جيرمان', 'تشيلسي'], hint: 'برازيلي - الوحش الدفاعي' },
+      { diff: 'medium', nameAr: 'نغولو كانتي', aliases: ['كانتي', 'kante'], clubs: ['كان', 'ليستر سيتي', 'تشيلسي', 'الاتحاد'], hint: 'فرنسي - لا يتعب أبداً' },
+      { diff: 'medium', nameAr: 'بول بوغبا', aliases: ['بوغبا', 'pogba'], clubs: ['مانشستر يونايتد', 'يوفنتوس'], hint: 'فرنسي - بطل العالم 2018' },
+      { diff: 'medium', nameAr: 'ياسين بونو', aliases: ['بونو', 'bono'], clubs: ['الوداد', 'أتلتيكو مدريد', 'جيرونا', 'إشبيلية', 'الهلال'], hint: 'مغربي - أسد الحراسة' },
+      { diff: 'medium', nameAr: 'إمام عاشور', aliases: ['إمام', 'عاشور'], clubs: ['غزل المحلة', 'حرس الحدود', 'الزمالك', 'ميتيلاند', 'الأهلي'], hint: 'مصري - لاعب وسط عصري' },
+      { diff: 'hard', nameAr: 'إيميل هيسكي', aliases: ['هيسكي', 'heskey'], clubs: ['ليستر سيتي', 'ليفربول', 'برمنغهام', 'ويغان', 'أستون فيلا'], hint: 'إنجليزي - مهاجم بدني' },
+      { diff: 'hard', nameAr: 'جان بيير بابان', aliases: ['بابان', 'papin'], clubs: ['مارسيليا', 'ميلان', 'بايرن ميونخ', 'بوردو'], hint: 'فرنسي - كرة ذهبية 1991' },
+      { diff: 'hard', nameAr: 'غاريث ساوثغيت', aliases: ['ساوثغيت'], clubs: ['كريستال بالاس', 'أستون فيلا', 'ميدلزبره'], hint: 'إنجليزي - مدرب الأسود الثلاثة السابق' },
+      { diff: 'hard', nameAr: 'فابيو كانافارو', aliases: ['كانافارو', 'cannavaro'], clubs: ['نابولي', 'بارما', 'إنتر', 'يوفنتوس', 'ريال مدريد'], hint: 'إيطالي - مدافع بالكرة الذهبية' },
+      { diff: 'hard', nameAr: 'كارليس بويول', aliases: ['بويول', 'puyol'], clubs: ['برشلونة'], hint: 'إسباني - قلب الأسد' },
+      { diff: 'hard', nameAr: 'راؤول غونزاليس', aliases: ['راؤول', 'raul'], clubs: ['ريال مدريد', 'شالكه', 'السد'], hint: 'إسباني - أمير مدريد' }
+    ];
+
+    // ======================================================
+    // DATABASE 2: 60 Trivia Questions (20 Easy, 20 Med, 20 Hard)
+    // ======================================================
+    const TRIVIA_DB = {
+      easy: [
+        { q: 'من هو المنتخب الأكثر فوزاً بكأس العالم؟', opts: ['البرازيل', 'ألمانيا', 'إيطاليا', 'الأرجنتين'], ans: 0 },
+        { q: 'في أي نادي يلعب محمد صلاح؟', opts: ['تشيلسي', 'ليفربول', 'أرسنال', 'مانشستر سيتي'], ans: 1 },
+        { q: 'كم عدد لاعبي كل فريق داخل الملعب؟', opts: ['9 لاعبين', '10 لاعبين', '11 لاعباً', '12 لاعباً'], ans: 2 },
+        { q: 'ما هو النادي الأكثر فوزاً بدوري أبطال أوروبا؟', opts: ['برشلونة', 'ميلان', 'بايرن ميونخ', 'ريال مدريد'], ans: 3 },
+        { q: 'أي دولة استضافت كأس العالم 2022؟', opts: ['روسيا', 'قطر', 'البرازيل', 'فرنسا'], ans: 1 },
+        { q: 'ما هو لقب المنتخب المصري؟', opts: ['محاربو الصحراء', 'أسود الأطلس', 'الفراعنة', 'نسور قرطاج'], ans: 2 },
+        { q: 'كم مدة شوطي المباراة الأصليين بدون وقت بدل ضائع؟', opts: ['60 دقيقة', '80 دقيقة', '90 دقيقة', '120 دقيقة'], ans: 2 },
+        { q: 'ما هو لقب منتخب الأرجنتين؟', opts: ['السامبا', 'التانغو', 'لاروخا', 'الآزوري'], ans: 1 },
+        { q: 'من هو اللاعب الأكثر فوزاً بالكرة الذهبية؟', opts: ['كريستيانو رونالدو', 'ليونيل ميسي', 'زيدان', 'بلاتيني'], ans: 1 },
+        { q: 'ما هي البطاقة التي تؤدي لطرد اللاعب فوراً؟', opts: ['الصفراء', 'البيضاء', 'الحمراء', 'الخضراء'], ans: 2 },
+        { q: 'في أي مدينة يقع ملعب سانتياغو برنابيو؟', opts: ['برشلونة', 'مدريد', 'إشبيلية', 'فالنسيا'], ans: 1 },
+        { q: 'كم عدد التبديلات المسموح بها في المباريات الرسمية حالياً؟', opts: ['3 تبديلات', '4 تبديلات', '5 تبديلات', '6 تبديلات'], ans: 2 },
+        { q: 'ما هو لون قميص منتخب البرازيل الأساسي؟', opts: ['الأزرق', 'الأصفر', 'الأحمر', 'الأبيض'], ans: 1 },
+        { q: 'أي لاعب يُلقب بـ "الدون"؟', opts: ['ميسي', 'كريستيانو رونالدو', 'بنزيما', 'راموس'], ans: 1 },
+        { q: 'ما اسم الملعب الرئيسي لنادي ليفربول؟', opts: ['أولد ترافورد', 'أنفيلد', 'الإمارات', 'ستامفورد بريدج'], ans: 1 },
+        { q: 'ما اسم الملعب الرئيسي لنادي مانشستر يونايتد؟', opts: ['الاتحاد', 'أنفيلد', 'أولد ترافورد', 'ويمبلي'], ans: 2 },
+        { q: 'أي منتخب يُلقب بـ "أسود الأطلس"؟', opts: ['الجزائر', 'تونس', 'المغرب', 'السنغال'], ans: 2 },
+        { q: 'ما اسم الكأس التي تُمنح لبطل دوري أبطال أوروبا؟', opts: ['ذات الأذنين', 'كأس العالم', 'الكرة الذهبية', 'الدرع الخيرية'], ans: 0 },
+        { q: 'أي لاعب يُلقب بـ "البرغوث"؟', opts: ['نيمار', 'ليونيل ميسي', 'دي ماريا', 'أغويرو'], ans: 1 },
+        { q: 'كم شوطاً في مباراة كرة القدم الرسمية؟', opts: ['شوط واحد', 'شوطان', '3 أشواط', '4 أشواط'], ans: 1 }
+      ],
+      medium: [
+        { q: 'من هو الهداف التاريخي لكأس العالم؟', opts: ['رونالدو الظاهرة', 'ميروسلاف كلوزة', 'ليونيل ميسي', 'بيليه'], ans: 1 },
+        { q: 'أي نادي إنجليزي فاز بالدوري 2016 في معجزة كروية؟', opts: ['ليستر سيتي', 'أرسنال', 'توتنهام', 'إيفرتون'], ans: 0 },
+        { q: 'من هو المدرب الملقب بـ "السبيشال وان"؟', opts: ['غوارديولا', 'أنشيلوتي', 'جوزيه مورينيو', 'كلوب'], ans: 2 },
+        { q: 'أي لاعب فاز بالكرة الذهبية عام 2007؟', opts: ['كاكا', 'ميسي', 'رونالدو', 'رونالدينيو'], ans: 0 },
+        { q: 'ما هو المنتخب العربي الأكثر فوزاً بكأس أمم أفريقيا؟', opts: ['الجزائر', 'تونس', 'المغرب', 'مصر'], ans: 3 },
+        { q: 'من هو الهداف التاريخي لبطولة دوري أبطال أوروبا؟', opts: ['ميسي', 'كريستيانو رونالدو', 'ليفاندوفسكي', 'بنزيما'], ans: 1 },
+        { q: 'أي نادي فاز بالدوري الإنجليزي موسم اللاهزيمة 2003-2004؟', opts: ['مانشستر يونايتد', 'تشيلسي', 'أرسنال', 'ليفربول'], ans: 2 },
+        { q: 'من هو الهداف التاريخي لنادي ريال مدريد؟', opts: ['راؤول', 'بنزيما', 'كريستيانو رونالدو', 'دي ستيفانو'], ans: 2 },
+        { q: 'من هو الهداف التاريخي للدوري الإنجليزي الممتاز؟', opts: ['تيري هنري', 'آلان شيرر', 'واين روني', 'هاري كين'], ans: 1 },
+        { q: 'أي منتخب فاز بأول بطولة كأس أمم أوروبا (يورو 1960)؟', opts: ['الاتحاد السوفيتي', 'إسبانيا', 'إيطاليا', 'ألمانيا'], ans: 0 },
+        { q: 'من سجل هدف الفوز لألمانيا في نهائي كأس العالم 2014؟', opts: ['توماس مولر', 'ماريو غوتزه', 'مسعود أوزيل', 'توني كروس'], ans: 1 },
+        { q: 'أي نادي إيطالي يشتهر بملعب سان سيرو إلى جانب إنتر؟', opts: ['روما', 'يوفنتوس', 'ميلان', 'لاتسيو'], ans: 2 },
+        { q: 'من هو المدرب الذي قاد ليفربول لتحقيق دوري الأبطال 2019؟', opts: ['غوارديولا', 'يورغن كلوب', 'رافا بينيتيز', 'أنشيلوتي'], ans: 1 },
+        { q: 'من هو هداف كأس العالم 2022؟', opts: ['ليونيل ميسي', 'كيليان مبابي', 'جيرو', 'ألفاريز'], ans: 1 },
+        { q: 'أي منتخب فاز بكوبا أمريكا 2024؟', opts: ['البرازيل', 'كولومبيا', 'الأرجنتين', 'أوروغواي'], ans: 2 },
+        { q: 'أي منتخب فاز بيورو 2024؟', opts: ['إنجلترا', 'إسبانيا', 'فرنسا', 'ألمانيا'], ans: 1 },
+        { q: 'من هو المدرب الذي فاز بأكبر عدد من ألقاب دوري أبطال أوروبا؟', opts: ['غوارديولا', 'كارلو أنشيلوتي', 'فيرغسون', 'زيدان'], ans: 1 },
+        { q: 'أي نادي إنجليزي يُلقب بـ "المدفعجية"؟', opts: ['تشيلسي', 'توتنهام', 'أرسنال', 'نيوكاسل'], ans: 2 },
+        { q: 'في أي دولة يقع نادي بايرن ميونخ؟', opts: ['النمسا', 'سويسرا', 'ألمانيا', 'هولندا'], ans: 2 },
+        { q: 'أي لاعب فاز بالكرة الذهبية عام 2024؟', opts: ['فينيسيوس', 'رودري', 'بيلينجهام', 'مبابي'], ans: 1 }
+      ],
+      hard: [
+        { q: 'من سجل هدف الفوز لإسبانيا في نهائي كأس العالم 2010؟', opts: ['ديفيد فيا', 'أندريس إنييستا', 'تشافي', 'توريس'], ans: 1 },
+        { q: 'أي نادي فاز بدوري أبطال أوروبا 2004 بقيادة مورينيو؟', opts: ['بورتو', 'موناكو', 'تشيلسي', 'إنتر ميلان'], ans: 0 },
+        { q: 'من هو أصغر لاعب سجل في نهائي كأس العالم؟', opts: ['مبابي', 'بيليه', 'رونالدو الظاهرة', 'ميسي'], ans: 1 },
+        { q: 'أي حارس مرمى فاز بالكرة الذهبية الوحيدة لحراس المرمى؟', opts: ['بوفون', 'كاسياس', 'ليف ياشين', 'نوير'], ans: 2 },
+        { q: 'في أي عام أقيمت أول بطولة لكأس العالم؟', opts: ['1924', '1930', '1934', '1950'], ans: 1 },
+        { q: 'أي منتخب فاز بأول بطولة كأس عالم؟', opts: ['الأرجنتين', 'البرازيل', 'أوروغواي', 'إيطاليا'], ans: 2 },
+        { q: 'من هو اللاعب الوحيد الذي فاز بدوري الأبطال مع 3 أندية مختلفة؟', opts: ['إبراهيموفيتش', 'كلارنس سيدورف', 'كريستيانو', 'إيتو'], ans: 1 },
+        { q: 'أي نادي فاز بدوري أبطال أوروبا 1997 أمام يوفنتوس؟', opts: ['بايرن ميونخ', 'أياكس', 'بوروسيا دورتموند', 'ميلان'], ans: 2 },
+        { q: 'من هو اللاعب الذي سجل أسرع هدف في تاريخ كأس العالم (11 ثانية)؟', opts: ['هاكان شوكور', 'كلوزة', 'رونالدو', 'إمبابي'], ans: 0 },
+        { q: 'أي منتخب فاز بكأس أمم أوروبا 2004 في مفاجأة تاريخية؟', opts: ['البرتغال', 'اليونان', 'التشيك', 'الدنمارك'], ans: 1 },
+        { q: 'أي نادي إنجليزي فاز بكأس أوروبا مرتين متتاليتين 1979 و 1980؟', opts: ['أستون فيلا', 'ليدز يونايتد', 'نوتنغهام فورست', 'إيفرتون'], ans: 2 },
+        { q: 'من هو الهداف التاريخي لبطولة كأس أمم أوروبا (اليورو)؟', opts: ['بلاتيني', 'كريستيانو رونالدو', 'غريزمان', 'شيرر'], ans: 1 },
+        { q: 'من هو أول لاعب أفريقي يفوز بالكرة الذهبية؟', opts: ['ديدييه دروغبا', 'جورج ويا', 'صامويل إيتو', 'يايا توريه'], ans: 1 },
+        { q: 'أي لاعب سجل هاتريك في نهائي كأس العالم 1966؟', opts: ['بوبي تشارلتون', 'جيف هيرست', 'غيرد مولر', 'بيليه'], ans: 1 },
+        { q: 'من سجل هدف الفوز لتشيلسي برأسية في نهائي الأبطال 2012؟', opts: ['لامبارد', 'دروغبا', 'توريس', 'جون تيري'], ans: 1 },
+        { q: 'كم هدفاً سجل جوست فونتين في نسخة واحدة من كأس العالم 1958؟', opts: ['10 أهداف', '11 هدفاً', '13 هدفاً', '15 هدفاً'], ans: 2 },
+        { q: 'أي نادي فاز بكأس الكؤوس الأوروبية 1995 بهدف في آخر ثانية؟', opts: ['أرسنال', 'ريال سرقسطة', 'بارما', 'ميلان'], ans: 1 },
+        { q: 'من هو الهداف التاريخي لمنتخب إيطاليا؟', opts: ['روبرتو باجيو', 'لويجي ريفا', 'ديل بييرو', 'توتي'], ans: 1 },
+        { q: 'أي نادي ألماني يُلقب بـ "المصنع" أو "الأبدي" وحقق الدوري بدون خسارة 2024؟', opts: ['دورتموند', 'لايبزيغ', 'باير ليفركوزن', 'شتوتغارت'], ans: 2 },
+        { q: 'من سجل هدف الفوز لمانشستر سيتي في نهائي دوري الأبطال 2023؟', opts: ['هالاند', 'رودري', 'دي بروين', 'غوندوغان'], ans: 1 }
+      ]
+    };
+
+    const TRIVIA_ALL = [
+      ...TRIVIA_DB.easy.map(x => ({ ...x, diff: 'easy', pts: 1, color: '#10b981' })),
+      ...TRIVIA_DB.medium.map(x => ({ ...x, diff: 'medium', pts: 2, color: '#f59e0b' })),
+      ...TRIVIA_DB.hard.map(x => ({ ...x, diff: 'hard', pts: 3, color: '#ef4444' }))
+    ];
+
+    // ======================================================
+    // DATABASE 3: 10 Historic Starting XI Matches
+    // ======================================================
+    const XI_MATCHES_DB = [
+      {
+        team: 'برشلونة', year: '2011', formation: '4-3-3', title: 'نهائي دوري أبطال أوروبا 2011', score: 'برشلونة 3 - 1 مانشستر يونايتد',
+        players: [
+          { pos: 'GK', short: 'فالديز', name: 'فيكتور فالديز', x: 50, y: 90, hidden: false },
+          { pos: 'LB', short: 'أبيدال', name: 'إريك أبيدال', x: 16, y: 72, hidden: false },
+          { pos: 'CB', short: 'بيكيه', name: 'جيرارد بيكيه', x: 38, y: 74, hidden: false },
+          { pos: 'CB', short: 'ماسكيرانو', name: 'خافيير ماسكيرانو', x: 62, y: 74, hidden: false },
+          { pos: 'RB', short: 'ألفيس', name: 'داني ألفيس', x: 84, y: 72, hidden: false },
+          { pos: 'CM', short: 'إنييستا', name: 'أندريس إنييستا', aliases: ['انيستا'], x: 26, y: 50, hidden: true },
+          { pos: 'CDM', short: 'بوسكيتس', name: 'سيرجيو بوسكيتس', x: 50, y: 54, hidden: false },
+          { pos: 'CM', short: 'تشافي', name: 'تشافي هيرنانديز', aliases: ['تشافي'], x: 74, y: 50, hidden: true },
+          { pos: 'LW', short: 'بيدرو', name: 'بيدرو رودريغيز', x: 20, y: 26, hidden: false },
+          { pos: 'CF', short: 'ميسي', name: 'ليونيل ميسي', x: 50, y: 20, hidden: false },
+          { pos: 'RW', short: 'فيا', name: 'ديفيد فيا', aliases: ['فيا'], x: 80, y: 26, hidden: true }
+        ]
+      },
+      {
+        team: 'ريال مدريد', year: '2017', formation: '4-3-1-2', title: 'نهائي دوري أبطال أوروبا 2017', score: 'ريال مدريد 4 - 1 يوفنتوس',
+        players: [
+          { pos: 'GK', short: 'نافاس', name: 'كيلور نافاس', x: 50, y: 90, hidden: false },
+          { pos: 'LB', short: 'مارسيلو', name: 'مارسيلو', x: 16, y: 72, hidden: false },
+          { pos: 'CB', short: 'راموس', name: 'سيرخيو راموس', x: 38, y: 74, hidden: false },
+          { pos: 'CB', short: 'فاران', name: 'رافائيل فاران', x: 62, y: 74, hidden: false },
+          { pos: 'RB', short: 'كارفاخال', name: 'داني كارفاخال', x: 84, y: 72, hidden: false },
+          { pos: 'CM', short: 'كروس', name: 'توني كروس', x: 26, y: 52, hidden: false },
+          { pos: 'CDM', short: 'كاسيميرو', name: 'كاسيميرو', x: 50, y: 56, hidden: false },
+          { pos: 'CM', short: 'مودريتش', name: 'لوكا مودريتش', aliases: ['مودريتش'], x: 74, y: 52, hidden: true },
+          { pos: 'CAM', short: 'إيسكو', name: 'إيسكو', x: 50, y: 36, hidden: false },
+          { pos: 'ST', short: 'بنزيما', name: 'كريم بنزيما', aliases: ['بنزيما', 'بنزيمة'], x: 36, y: 19, hidden: true },
+          { pos: 'ST', short: 'رونالدو', name: 'كريستيانو رونالدو', aliases: ['رونالدو', 'الدون'], x: 64, y: 19, hidden: true }
+        ]
+      },
+      {
+        team: 'ليفربول', year: '2019', formation: '4-3-3', title: 'نهائي دوري أبطال أوروبا 2019', score: 'ليفربول 2 - 0 توتنهام',
+        players: [
+          { pos: 'GK', short: 'أليسون', name: 'أليسون بيكر', x: 50, y: 90, hidden: false },
+          { pos: 'LB', short: 'روبرتسون', name: 'روبرتسون', x: 16, y: 72, hidden: false },
+          { pos: 'CB', short: 'فان دايك', name: 'فان دايك', aliases: ['فان دايك'], x: 38, y: 74, hidden: true },
+          { pos: 'CB', short: 'ماتيب', name: 'جويل ماتيب', x: 62, y: 74, hidden: false },
+          { pos: 'RB', short: 'أرنولد', name: 'ألكسندر أرنولد', x: 84, y: 72, hidden: false },
+          { pos: 'CM', short: 'فينالدوم', name: 'فينالدوم', x: 26, y: 50, hidden: false },
+          { pos: 'CDM', short: 'فابينيو', name: 'فابينيو', x: 50, y: 54, hidden: false },
+          { pos: 'CM', short: 'هندرسون', name: 'جوردان هندرسون', x: 74, y: 50, hidden: false },
+          { pos: 'LW', short: 'ماني', name: 'ساديو ماني', aliases: ['ماني'], x: 20, y: 26, hidden: true },
+          { pos: 'ST', short: 'فيرمينو', name: 'روبرتو فيرمينو', x: 50, y: 18, hidden: false },
+          { pos: 'RW', short: 'صلاح', name: 'محمد صلاح', aliases: ['صلاح', 'مو صلاح'], x: 80, y: 26, hidden: true }
+        ]
+      },
+      {
+        team: 'مصر', year: '2008', formation: '3-5-2', title: 'نهائي أمم أفريقيا 2008', score: 'مصر 1 - 0 الكاميرون',
+        players: [
+          { pos: 'GK', short: 'الحضري', name: 'عصام الحضري', aliases: ['الحضري'], x: 50, y: 90, hidden: true },
+          { pos: 'CB', short: 'هاني سعيد', name: 'هاني سعيد', x: 50, y: 74, hidden: false },
+          { pos: 'CB', short: 'جمعة', name: 'وائل جمعة', x: 28, y: 74, hidden: false },
+          { pos: 'CB', short: 'شادي', name: 'شادي محمد', x: 72, y: 74, hidden: false },
+          { pos: 'LWB', short: 'معوض', name: 'سيد معوض', x: 14, y: 52, hidden: false },
+          { pos: 'CDM', short: 'عبد ربه', name: 'حسني عبد ربه', x: 38, y: 54, hidden: false },
+          { pos: 'CDM', short: 'أحمد حسن', name: 'أحمد حسن', aliases: ['الصقر'], x: 62, y: 54, hidden: false },
+          { pos: 'RWB', short: 'فتحي', name: 'أحمد فتحي', x: 86, y: 52, hidden: false },
+          { pos: 'CAM', short: 'أبو تريكة', name: 'محمد أبو تريكة', aliases: ['ابوتريكة', 'تريكة'], x: 50, y: 34, hidden: true },
+          { pos: 'ST', short: 'عمرو زكي', name: 'عمرو زكي', x: 34, y: 18, hidden: false },
+          { pos: 'ST', short: 'متعب', name: 'عماد متعب', aliases: ['متعب'], x: 66, y: 18, hidden: true }
+        ]
+      },
+      {
+        team: 'الأرجنتين', year: '2022', formation: '4-3-3', title: 'نهائي كأس العالم 2022', score: 'الأرجنتين 3 - 3 فرنسا (بركلات الترجيح)',
+        players: [
+          { pos: 'GK', short: 'مارتينيز', name: 'إيميليانو مارتينيز', aliases: ['ديبو', 'مارتينيز'], x: 50, y: 90, hidden: false },
+          { pos: 'LB', short: 'تاغليافيكو', name: 'تاغليافيكو', x: 16, y: 72, hidden: false },
+          { pos: 'CB', short: 'أوتاميندي', name: 'أوتاميندي', x: 38, y: 74, hidden: false },
+          { pos: 'CB', short: 'روميرو', name: 'كريستيان روميرو', x: 62, y: 74, hidden: false },
+          { pos: 'RB', short: 'مولينا', name: 'ناهويل مولينا', x: 84, y: 72, hidden: false },
+          { pos: 'CM', short: 'ماك أليستر', name: 'ماك أليستر', aliases: ['أليستر'], x: 26, y: 50, hidden: true },
+          { pos: 'CDM', short: 'إنزو', name: 'إنزو فرنانديز', x: 50, y: 54, hidden: false },
+          { pos: 'CM', short: 'دي بول', name: 'رودريغو دي بول', x: 74, y: 50, hidden: false },
+          { pos: 'LW', short: 'دي ماريا', name: 'أنخيل دي ماريا', aliases: ['دي ماريا'], x: 20, y: 26, hidden: true },
+          { pos: 'ST', short: 'ألفاريز', name: 'خوليان ألفاريز', aliases: ['ألفاريز'], x: 50, y: 18, hidden: true },
+          { pos: 'RW', short: 'ميسي', name: 'ليونيل ميسي', x: 80, y: 26, hidden: false }
+        ]
+      },
+      {
+        team: 'فرنسا', year: '2018', formation: '4-2-3-1', title: 'نهائي كأس العالم 2018', score: 'فرنسا 4 - 2 كرواتيا',
+        players: [
+          { pos: 'GK', short: 'لوريس', name: 'هوغو لوريس', x: 50, y: 90, hidden: false },
+          { pos: 'LB', short: 'لوكاس', name: 'لوكاس هيرنانديز', x: 16, y: 72, hidden: false },
+          { pos: 'CB', short: 'أومتيتي', name: 'أومتيتي', x: 38, y: 74, hidden: false },
+          { pos: 'CB', short: 'فاران', name: 'رافائيل فاران', x: 62, y: 74, hidden: false },
+          { pos: 'RB', short: 'بافارد', name: 'بافارد', x: 84, y: 72, hidden: false },
+          { pos: 'CDM', short: 'كانتي', name: 'نغولو كانتي', aliases: ['كانتي'], x: 34, y: 54, hidden: true },
+          { pos: 'CDM', short: 'بوغبا', name: 'بول بوغبا', aliases: ['بوغبا'], x: 66, y: 54, hidden: true },
+          { pos: 'LM', short: 'ماتويدي', name: 'ماتويدي', x: 20, y: 36, hidden: false },
+          { pos: 'CAM', short: 'غريزمان', name: 'أنطوان غريزمان', aliases: ['غريزمان'], x: 50, y: 36, hidden: true },
+          { pos: 'RM', short: 'مبابي', name: 'كيليان مبابي', x: 80, y: 36, hidden: false },
+          { pos: 'ST', short: 'جيرو', name: 'أوليفييه جيرو', x: 50, y: 18, hidden: false }
+        ]
+      },
+      {
+        team: 'أرسنال', year: '2004', formation: '4-4-2', title: 'فريق اللاهزيمة 2004', score: 'دوري إنجليزي بدون خسارة',
+        players: [
+          { pos: 'GK', short: 'ليمان', name: 'ينس ليمان', x: 50, y: 90, hidden: false },
+          { pos: 'LB', short: 'أشلي كول', name: 'أشلي كول', x: 16, y: 72, hidden: false },
+          { pos: 'CB', short: 'كامبل', name: 'سول كامبل', x: 38, y: 74, hidden: false },
+          { pos: 'CB', short: 'توريه', name: 'كولو توريه', x: 62, y: 74, hidden: false },
+          { pos: 'RB', short: 'لورين', name: 'لورين', x: 84, y: 72, hidden: false },
+          { pos: 'LM', short: 'بيريس', name: 'روبرت بيريس', aliases: ['بيريس'], x: 18, y: 48, hidden: true },
+          { pos: 'CM', short: 'فييرا', name: 'باتريك فييرا', aliases: ['فييرا'], x: 38, y: 52, hidden: true },
+          { pos: 'CM', short: 'سيلفا', name: 'جيلبرتو سيلفا', x: 62, y: 52, hidden: false },
+          { pos: 'RM', short: 'ليونبيرغ', name: 'ليونبيرغ', x: 82, y: 48, hidden: false },
+          { pos: 'ST', short: 'بيركامب', name: 'دينيس بيركامب', aliases: ['بيركامب'], x: 35, y: 22, hidden: true },
+          { pos: 'ST', short: 'هنري', name: 'تيري هنري', x: 65, y: 22, hidden: false }
+        ]
+      },
+      {
+        team: 'ميلان', year: '2007', formation: '4-3-2-1', title: 'نهائي دوري أبطال أوروبا 2007', score: 'ميلان 2 - 1 ليفربول',
+        players: [
+          { pos: 'GK', short: 'ديدا', name: 'ديدا', x: 50, y: 90, hidden: false },
+          { pos: 'LB', short: 'يانكولوفسكي', name: 'يانكولوفسكي', x: 16, y: 72, hidden: false },
+          { pos: 'CB', short: 'مالديني', name: 'باولو مالديني', x: 38, y: 74, hidden: false },
+          { pos: 'CB', short: 'نيستا', name: 'أليساندرو نيستا', x: 62, y: 74, hidden: false },
+          { pos: 'RB', short: 'أودو', name: 'ماسيمو أودو', x: 84, y: 72, hidden: false },
+          { pos: 'CM', short: 'أمبروزيني', name: 'أمبروزيني', x: 26, y: 52, hidden: false },
+          { pos: 'CDM', short: 'بيرلو', name: 'أندريا بيرلو', aliases: ['بيرلو'], x: 50, y: 56, hidden: true },
+          { pos: 'CM', short: 'غاتوزو', name: 'جينارو غاتوزو', x: 74, y: 52, hidden: false },
+          { pos: 'CAM', short: 'سيدورف', name: 'كلارنس سيدورف', aliases: ['سيدورف'], x: 34, y: 34, hidden: true },
+          { pos: 'CAM', short: 'كاكا', name: 'كاكا', x: 66, y: 34, hidden: false },
+          { pos: 'ST', short: 'إنزاغي', name: 'فيليبو إنزاغي', aliases: ['إنزاغي'], x: 50, y: 18, hidden: true }
+        ]
+      },
+      {
+        team: 'تشيلسي', year: '2012', formation: '4-2-3-1', title: 'نهائي دوري أبطال أوروبا 2012', score: 'تشيلسي 1 - 1 بايرن (بركلات الترجيح)',
+        players: [
+          { pos: 'GK', short: 'تشيك', name: 'بيتر تشيك', aliases: ['تشيك'], x: 50, y: 90, hidden: true },
+          { pos: 'LB', short: 'كول', name: 'أشلي كول', x: 16, y: 72, hidden: false },
+          { pos: 'CB', short: 'كاهيل', name: 'غاري كاهيل', x: 38, y: 74, hidden: false },
+          { pos: 'CB', short: 'لويز', name: 'ديفيد لويز', x: 62, y: 74, hidden: false },
+          { pos: 'RB', short: 'بوسينغوا', name: 'بوسينغوا', x: 84, y: 72, hidden: false },
+          { pos: 'CDM', short: 'ميكيل', name: 'أوبي ميكيل', x: 34, y: 54, hidden: false },
+          { pos: 'CDM', short: 'لامبارد', name: 'فرانك لامبارد', aliases: ['لامبارد'], x: 66, y: 54, hidden: true },
+          { pos: 'LW', short: 'بيرتراند', name: 'ريان بيرتراند', x: 20, y: 36, hidden: false },
+          { pos: 'CAM', short: 'ماتا', name: 'خوان ماتا', x: 50, y: 36, hidden: false },
+          { pos: 'RW', short: 'كالو', name: 'سالومون كالو', x: 80, y: 36, hidden: false },
+          { pos: 'ST', short: 'دروغبا', name: 'ديدييه دروغبا', aliases: ['دروغبا'], x: 50, y: 18, hidden: true }
+        ]
+      },
+      {
+        team: 'إنتر ميلان', year: '2010', formation: '4-2-3-1', title: 'نهائي دوري أبطال أوروبا 2010', score: 'إنتر 2 - 0 بايرن ميونخ',
+        players: [
+          { pos: 'GK', short: 'سيزار', name: 'جوليو سيزار', x: 50, y: 90, hidden: false },
+          { pos: 'LB', short: 'تشيفو', name: 'كريستيان تشيفو', x: 16, y: 72, hidden: false },
+          { pos: 'CB', short: 'سامويل', name: 'والتر سامويل', x: 38, y: 74, hidden: false },
+          { pos: 'CB', short: 'لوسيو', name: 'لوسيو', x: 62, y: 74, hidden: false },
+          { pos: 'RB', short: 'مايكون', name: 'مايكون', x: 84, y: 72, hidden: false },
+          { pos: 'CDM', short: 'كامبياسو', name: 'كامبياسو', x: 34, y: 54, hidden: false },
+          { pos: 'CDM', short: 'زانيتي', name: 'خافيير زانيتي', aliases: ['زانيتي'], x: 66, y: 54, hidden: true },
+          { pos: 'LW', short: 'بانديف', name: 'غوران بانديف', x: 20, y: 36, hidden: false },
+          { pos: 'CAM', short: 'شنايدر', name: 'ويسلي شنايدر', aliases: ['شنايدر'], x: 50, y: 36, hidden: true },
+          { pos: 'RW', short: 'إيتو', name: 'صامويل إيتو', x: 80, y: 36, hidden: false },
+          { pos: 'ST', short: 'ميليتو', name: 'دييغو ميليتو', aliases: ['ميليتو'], x: 50, y: 18, hidden: true }
+        ]
+      }
+    ];
+
+    // ======================================================
+    // DATABASE 4: 60 Emoji Players (Easy / Medium / Hard)
+    // ======================================================
+    const EMOJI_DB = [
+      { diff: 'easy', emoji: '🐐 🇦🇷 🔟', nameAr: 'ليونيل ميسي', aliases: ['ميسي', 'messi'], hint: 'أسطورة أرجنتينية' },
+      { diff: 'easy', emoji: '🇵🇹 7️⃣ 💪', nameAr: 'كريستيانو رونالدو', aliases: ['رونالدو', 'الدون'], hint: 'الهداف التاريخي' },
+      { diff: 'easy', emoji: '🇪🇬 👑 🔴', nameAr: 'محمد صلاح', aliases: ['صلاح', 'salah'], hint: 'الملك المصري' },
+      { diff: 'easy', emoji: '🐢 🇫🇷 ⚡', nameAr: 'كيليان مبابي', aliases: ['مبابي'], hint: 'سرعة خارقة' },
+      { diff: 'easy', emoji: '🤖 🇳🇴 ⚽', nameAr: 'إرلينغ هالاند', aliases: ['هالاند'], hint: 'ماكينة أهداف' },
+      { diff: 'easy', emoji: '🇧🇷 🪄 😄', nameAr: 'رونالدينيو', aliases: ['ronaldinho'], hint: 'ساحر كرة القدم' },
+      { diff: 'easy', emoji: '🇧🇷 💃 🔟', nameAr: 'نيمار', aliases: ['neymar'], hint: 'نجم السامبا' },
+      { diff: 'easy', emoji: '🇸🇪 🦁 🥋', nameAr: 'زلاتان إبراهيموفيتش', aliases: ['إبراهيموفيتش', 'زلاتان'], hint: 'السلطان' },
+      { diff: 'easy', emoji: '🇫🇷 9️⃣ 🏆', nameAr: 'كريم بنزيما', aliases: ['بنزيما', 'بنزيمة'], hint: 'الحكومة' },
+      { diff: 'easy', emoji: '🇩🇿 🪄 🦊', nameAr: 'رياض محرز', aliases: ['محرز'], hint: 'ساحر العرب' },
+      { diff: 'easy', emoji: '🇲🇦 ⚡ 🛡️', nameAr: 'أشرف حكيمي', aliases: ['حكيمي'], hint: 'ظهير أيمن طائر' },
+      { diff: 'easy', emoji: '🇺🇾 🧛 9️⃣', nameAr: 'لويس سواريز', aliases: ['سواريز'], hint: 'مهاجم قناص' },
+      { diff: 'easy', emoji: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 9️⃣ ⚽', nameAr: 'هاري كين', aliases: ['كين'], hint: 'هداف إنجليزي' },
+      { diff: 'easy', emoji: '🇧🇪 🎯 🧠', nameAr: 'كيفين دي بروين', aliases: ['دي بروين'], hint: 'ملك التمريرات' },
+      { diff: 'easy', emoji: '🇭🇷 🪄 🔟', nameAr: 'لوكا مودريتش', aliases: ['مودريتش'], hint: 'مايسترو الوسط' },
+      { diff: 'easy', emoji: '🇵🇱 9️⃣ 🎯', nameAr: 'روبرت ليفاندوفسكي', aliases: ['ليفاندوفسكي', 'ليفا'], hint: 'مهاجم بولندي' },
+      { diff: 'easy', emoji: '🇪🇸 🛡️ 4️⃣', nameAr: 'سيرخيو راموس', aliases: ['راموس'], hint: 'مدافع الدقائق الأخيرة' },
+      { diff: 'easy', emoji: '🇸🇳 ⚡ 🔴', nameAr: 'ساديو ماني', aliases: ['ماني'], hint: 'أسد التيرانغا' },
+      { diff: 'easy', emoji: '🇪🇬 ❤️ 2️⃣2️⃣', nameAr: 'أبو تريكة', aliases: ['ابوتريكة', 'تريكة'], hint: 'أمير القلوب' },
+      { diff: 'easy', emoji: '🇧🇷 ⚡ 7️⃣', nameAr: 'فينيسيوس جونيور', aliases: ['فينيسيوس', 'فيني'], hint: 'جناح ريال مدريد' },
+      { diff: 'medium', emoji: '🇫🇷 🦌 1️⃣4️⃣', nameAr: 'تيري هنري', aliases: ['هنري'], hint: 'الغزال الفرنسي' },
+      { diff: 'medium', emoji: '🇮🇹 🍷 2️⃣1️⃣', nameAr: 'أندريا بيرلو', aliases: ['بيرلو'], hint: 'المايسترو الإيطالي' },
+      { diff: 'medium', emoji: '🇫🇷 🌀 5️⃣', nameAr: 'زين الدين زيدان', aliases: ['زيدان', 'زيزو'], hint: 'صاحب الرأسية الشهيرة' },
+      { diff: 'medium', emoji: '🇧🇷 9️⃣ 🌟', nameAr: 'رونالدو الظاهرة', aliases: ['الظاهرة', 'رونالدو البرازيلي'], hint: 'الظاهرة' },
+      { diff: 'medium', emoji: '🇨🇮 🐘 1️⃣1️⃣', nameAr: 'ديدييه دروغبا', aliases: ['دروغبا'], hint: 'أسطورة تشيلسي' },
+      { diff: 'medium', emoji: '🇨🇲 🦁 9️⃣', nameAr: 'صامويل إيتو', aliases: ['إيتو'], hint: 'قناص الكاميرون' },
+      { diff: 'medium', emoji: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 8️⃣ 🔴', nameAr: 'ستيفن جيرارد', aliases: ['جيرارد'], hint: 'قائد ليفربول' },
+      { diff: 'medium', emoji: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 8️⃣ 🔵', nameAr: 'فرانك لامبارد', aliases: ['لامبارد'], hint: 'هداف وسط تشيلسي' },
+      { diff: 'medium', emoji: '🇩🇪 👁️ 🎯', nameAr: 'مسعود أوزيل', aliases: ['أوزيل'], hint: 'عازف الليل' },
+      { diff: 'medium', emoji: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 7️⃣ 💅', nameAr: 'ديفيد بيكهام', aliases: ['بيكهام'], hint: 'ملك العرضيات' },
+      { diff: 'medium', emoji: '🇳🇱 ✂️ 🏃', nameAr: 'أريين روبن', aliases: ['روبن'], hint: 'حركة واحدة مشهورة' },
+      { diff: 'medium', emoji: '🇪🇸 🧤 1️⃣', nameAr: 'إيكر كاسياس', aliases: ['كاسياس'], hint: 'القديس' },
+      { diff: 'medium', emoji: '🇮🇹 🕷️ 1️⃣', nameAr: 'جانلويجي بوفون', aliases: ['بوفون'], hint: 'حارس أسطوري' },
+      { diff: 'medium', emoji: '🇩🇪 🧤 🧱', nameAr: 'مانويل نوير', aliases: ['نوير'], hint: 'الحارس الليبرو' },
+      { diff: 'medium', emoji: '🇳🇱 🦅 2️⃣0️⃣', nameAr: 'روبن فان بيرسي', aliases: ['فان بيرسي'], hint: 'الرأسية الطائرة 2014' },
+      { diff: 'medium', emoji: '🇪🇸 👶 9️⃣', nameAr: 'فرناندو توريس', aliases: ['توريس', 'النينو'], hint: 'النينو' },
+      { diff: 'medium', emoji: '🇦🇷 ⏱️ 1️⃣0️⃣', nameAr: 'سيرخيو أغويرو', aliases: ['أغويرو'], hint: '93:20' },
+      { diff: 'medium', emoji: '🇨🇴 🐯 9️⃣', nameAr: 'راداميل فالكاو', aliases: ['فالكاو'], hint: 'النمر الكولومبي' },
+      { diff: 'medium', emoji: '🇦🇷 🍝 1️⃣1️⃣', nameAr: 'أنخيل دي ماريا', aliases: ['دي ماريا'], hint: 'المعكرونة' },
+      { diff: 'medium', emoji: '🏴󠁧󠁢󠁷󠁬󠁳󠁿 ⛳ 1️⃣1️⃣', nameAr: 'جاريث بيل', aliases: ['بيل'], hint: 'جولف، ويلز، مدريد' },
+      { diff: 'hard', emoji: '🇮🇹 🐴 1️⃣0️⃣', nameAr: 'روبرتو باجيو', aliases: ['باجيو'], hint: 'ذيل الحصان الإلهي' },
+      { diff: 'hard', emoji: '🇳🇱 👓 🧠', nameAr: 'إدغار دافيدز', aliases: ['دافيدز'], hint: 'النظارات الشهيرة' },
+      { diff: 'hard', emoji: '🇮🇹 🐺 1️⃣0️⃣', nameAr: 'فرانشيسكو توتي', aliases: ['توتي'], hint: 'ملك روما' },
+      { diff: 'hard', emoji: '🇮🇹 3️⃣ 🛡️', nameAr: 'باولو مالديني', aliases: ['مالديني'], hint: 'رقم 3 مخلد' },
+      { diff: 'hard', emoji: '🇦🇷 🔫 9️⃣', nameAr: 'غابرييل باتيستوتا', aliases: ['باتيستوتا', 'باتيغول'], hint: 'باتيغول' },
+      { diff: 'hard', emoji: '🇨🇿 👱‍♂️ 1️⃣1️⃣', nameAr: 'بافيل نيدفيد', aliases: ['نيدفيد'], hint: 'السهم الأشقر' },
+      { diff: 'hard', emoji: '🇺🇦 7️⃣ ⚡', nameAr: 'أندري شيفتشينكو', aliases: ['شيفتشينكو', 'شيفا'], hint: 'قناص أوكراني' },
+      { diff: 'hard', emoji: '🇳🇱 ✈️ 🚫', nameAr: 'دينيس بيركامب', aliases: ['بيركامب'], hint: 'لا يركب الطائرات' },
+      { diff: 'hard', emoji: '🇳🇱 3️⃣ 🏆', nameAr: 'كلارنس سيدورف', aliases: ['سيدورف'], hint: 'أبطال مع 3 أندية' },
+      { diff: 'hard', emoji: '🇵🇹 7️⃣ 🔁', nameAr: 'لويس فيغو', aliases: ['فيغو'], hint: 'انتقال برشلونة لمدريد' },
+      { diff: 'hard', emoji: '🇧🇷 1️⃣0️⃣ 🚲', nameAr: 'ريفالدو', aliases: ['ريفالدو'], hint: 'مقصية فالنسيا' },
+      { diff: 'hard', emoji: '🇪🇸 🎨 8️⃣', nameAr: 'أندريس إنييستا', aliases: ['إنييستا', 'انيستا'], hint: 'الرسام' },
+      { diff: 'hard', emoji: '🇪🇸 6️⃣ 🧭', nameAr: 'تشافي هيرنانديز', aliases: ['تشافي'], hint: 'مهندس التيكي تاكا' },
+      { diff: 'hard', emoji: '🇩🇪 1️⃣1️⃣ 🤸', nameAr: 'ميروسلاف كلوزة', aliases: ['كلوزة'], hint: 'الشقلبة بعد الهدف' },
+      { diff: 'hard', emoji: '🇺🇾 🦁 1️⃣0️⃣', nameAr: 'دييغو فورلان', aliases: ['فورلان'], hint: 'جابولاني 2010' },
+      { diff: 'hard', emoji: '🇦🇷 🧉 1️⃣0️⃣', nameAr: 'خوان رومان ريكيلمي', aliases: ['ريكيلمي'], hint: 'أسطورة بوكا جونيورز' },
+      { diff: 'hard', emoji: '🇫🇷 2️⃣1️⃣ 👑', nameAr: 'إيريك كانتونا', aliases: ['كانتونا'], hint: 'ملك أولد ترافورد' },
+      { diff: 'hard', emoji: '🇧🇷 🕊️ 2️⃣2️⃣', nameAr: 'كاكا', aliases: ['ريكاردو كاكا'], hint: 'الأمير البرازيلي' },
+      { diff: 'hard', emoji: '🇬🇭 5️⃣ 🚂', nameAr: 'مايكل إيسيان', aliases: ['إيسيان'], hint: 'القطار الغاني' },
+      { diff: 'hard', emoji: '🇪🇬 🧤 4️⃣5️⃣', nameAr: 'عصام الحضري', aliases: ['الحضري'], hint: 'السد العالي' },
+      { diff: 'easy', emoji: '🇪🇸 🌟 1️⃣9️⃣', nameAr: 'لامين يامال', aliases: ['يامال'], hint: 'موهبة برشلونة الشابة' },
+      { diff: 'easy', emoji: '🇲🇦 🧤 🦁', nameAr: 'ياسين بونو', aliases: ['بونو'], hint: 'بطل ركلات الترجيح' },
+      { diff: 'easy', emoji: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 5️⃣ 🤍', nameAr: 'جود بيلينجهام', aliases: ['بيلينجهام'], hint: 'احتفالية فتح الذراعين' },
+      { diff: 'medium', emoji: '🇧🇷 🧱 6️⃣', nameAr: 'تياغو سيلفا', aliases: ['تياغو سيلفا'], hint: 'الوحش الدفاعي' },
+      { diff: 'medium', emoji: '🇫🇷 🏃‍♂️ 7️⃣', nameAr: 'نغولو كانتي', aliases: ['كانتي'], hint: 'يغطي كل الملعب' },
+      { diff: 'medium', emoji: '🇪🇸 4️⃣ 🧠', nameAr: 'رودري', aliases: ['rodri'], hint: 'الكرة الذهبية 2024' }
+    ];
+
+    // ======================================================
+    // DATABASE 5: 20 Rank It Challenges (NO years/numbers!)
+    // ======================================================
+    const RANK_DB = [
+      { diff: 'easy', q: 'رتب هؤلاء اللاعبين من الأكثر تسجيلاً للأهداف الدولية إلى الأقل:', order: ['كريستيانو رونالدو', 'ليونيل ميسي', 'علي دائي', 'فيرينتس بوشكاش'] },
+      { diff: 'easy', q: 'رتب هذه الأندية من الأكثر فوزاً بدوري أبطال أوروبا إلى الأقل:', order: ['ريال مدريد', 'إي سي ميلان', 'ليفربول', 'برشلونة'] },
+      { diff: 'easy', q: 'رتب هذه المنتخبات من الأكثر فوزاً بكأس العالم إلى الأقل:', order: ['البرازيل', 'ألمانيا', 'الأرجنتين', 'فرنسا'] },
+      { diff: 'easy', q: 'رتب هؤلاء اللاعبين من الأكثر فوزاً بالكرة الذهبية إلى الأقل:', order: ['ليونيل ميسي', 'كريستيانو رونالدو', 'ميشيل بلاتيني', 'رونالدينيو'] },
+      { diff: 'easy', q: 'رتب هذه المنتخبات العربية من الأكثر فوزاً بكأس أمم أفريقيا إلى الأقل:', order: ['مصر', 'الجزائر', 'تونس', 'المغرب'] },
+      { diff: 'easy', q: 'رتب هدافي دوري أبطال أوروبا التاريخيين من الأكثر إلى الأقل:', order: ['كريستيانو رونالدو', 'ليونيل ميسي', 'روبرت ليفاندوفسكي', 'كريم بنزيما'] },
+      { diff: 'medium', q: 'رتب هذه الأندية من الأكثر فوزاً بالدوري الإنجليزي الممتاز إلى الأقل:', order: ['مانشستر يونايتد', 'مانشستر سيتي', 'تشيلسي', 'أرسنال'] },
+      { diff: 'medium', q: 'رتب هذه المنتخبات من الأقدم فوزاً بكأس العالم إلى الأحدث:', order: ['أوروغواي', 'إنجلترا', 'فرنسا', 'إسبانيا'] },
+      { diff: 'medium', q: 'رتب هذه الأندية من الأكثر فوزاً بالدوري الإسباني إلى الأقل:', order: ['ريال مدريد', 'برشلونة', 'أتلتيكو مدريد', 'فالنسيا'] },
+      { diff: 'medium', q: 'رتب هذه الأندية من الأكثر فوزاً بالدوري الإيطالي إلى الأقل:', order: ['يوفنتوس', 'إنتر ميلان', 'إي سي ميلان', 'روما'] },
+      { diff: 'medium', q: 'رتب هذه الأندية من الأكثر فوزاً بدوري أبطال أفريقيا إلى الأقل:', order: ['الأهلي المصري', 'الزمالك', 'الترجي التونسي', 'الوداد المغربي'] },
+      { diff: 'medium', q: 'رتب هدافي كأس العالم التاريخيين من الأكثر إلى الأقل:', order: ['ميروسلاف كلوزة', 'رونالدو الظاهرة', 'غيرد مولر', 'ليونيل ميسي'] },
+      { diff: 'medium', q: 'رتب هؤلاء اللاعبين من الأكبر سناً إلى الأصغر سناً:', order: ['كريستيانو رونالدو', 'ليونيل ميسي', 'محمد صلاح', 'كيليان مبابي'] },
+      { diff: 'medium', q: 'رتب هذه المنتخبات من الأكثر فوزاً بكوبا أمريكا إلى الأقل:', order: ['الأرجنتين', 'أوروغواي', 'البرازيل', 'تشيلي'] },
+      { diff: 'hard', q: 'رتب هؤلاء اللاعبين من الأكثر تسجيلاً للأهداف في الكلاسيكو إلى الأقل:', order: ['ليونيل ميسي', 'كريستيانو رونالدو', 'كريم بنزيما', 'راؤول'] },
+      { diff: 'easy', q: 'رتب هذه المنتخبات من الأكثر فوزاً بكأس أمم أوروبا (اليورو) إلى الأقل:', order: ['إسبانيا', 'فرنسا', 'هولندا', 'اليونان'] },
+      { diff: 'medium', q: 'رتب هذه الأندية من الأكثر فوزاً بكأس إيطاليا إلى الأقل:', order: ['يوفنتوس', 'روما', 'لاتسيو', 'فيورنتينا'] },
+      { diff: 'medium', q: 'رتب هذه الأندية من الأكثر فوزاً بالدوري الألماني إلى الأقل:', order: ['بايرن ميونخ', 'بوروسيا دورتموند', 'فيردر بريمن', 'باير ليفركوزن'] },
+      { diff: 'hard', q: 'رتب هؤلاء المدربين من الأكثر فوزاً بدوري أبطال أوروبا إلى الأقل:', order: ['كارلو أنشيلوتي', 'بيب غوارديولا', 'أليكس فيرغسون', 'يورغن كلوب'] },
+      { diff: 'hard', q: 'رتب هذه المنتخبات من الأكثر وصولاً لنهائي كأس العالم إلى الأقل:', order: ['ألمانيا', 'البرازيل', 'الأرجنتين', 'فرنسا'] }
+    ];
+
+    // ======================================================
+    // Online Round Dispatcher
+    // ======================================================
+    function renderActiveOnlineRound(data) {
+      if (data.game === 'guess') renderGuessRound();
+      else if (data.game === 'wheel') renderWheelOnlineRound(data);
+      else if (data.game === 'xi') renderXIRound();
+      else if (data.game === 'emoji') renderEmojiRound();
+      else if (data.game === 'rank') renderRankRound();
+    }
+
+    function syncOnlineUI(data) {
+      if (data.game === 'guess') {
+        updateTurnBoxes('guess');
+        renderHearts('guess-attempts', data.attemptsLeft);
+        if (data.feedback) {
+          const fb = document.getElementById('guess-feedback');
+          fb.className = 'feedback ' + (data.feedback.ok ? 'fb-ok' : 'fb-err');
+          fb.textContent = data.feedback.msg;
+        }
+      } else if (data.game === 'emoji') {
+        updateTurnBoxes('emoji');
+        renderHearts('emoji-attempts', data.attemptsLeft);
+        if (data.feedback) {
+          const fb = document.getElementById('emoji-feedback');
+          fb.className = 'feedback ' + (data.feedback.ok ? 'fb-ok' : 'fb-err');
+          fb.textContent = data.feedback.msg;
+        }
+      } else if (data.game === 'rank') {
+        updateTurnBoxes('rank');
+        renderHearts('rank-attempts', data.attemptsLeft);
+        if (data.feedback) {
+          const fb = document.getElementById('rank-feedback');
+          fb.className = 'feedback ' + (data.feedback.ok ? 'fb-ok' : 'fb-err');
+          fb.textContent = data.feedback.msg;
+        }
+      } else if (data.game === 'xi') {
+        updateTurnBoxes('xi');
+        renderHearts('xi-attempts', data.attemptsLeft);
+        if (Array.isArray(data.xiSolved)) {
+          xiHiddenStates = {};
+          data.xiSolved.forEach(idx => { xiHiddenStates[idx] = true; });
+          renderXIPitch();
+        }
+        if (data.feedback) {
+          const fb = document.getElementById('xi-feedback');
+          fb.className = 'feedback ' + (data.feedback.ok ? 'fb-ok' : 'fb-err');
+          fb.textContent = data.feedback.msg;
+        }
+      } else if (data.game === 'wheel') {
+        updateTurnBoxes('wheel');
+        if (data.wheelStage === 'question' && data.wheelSliceIdx >= 0) {
+          showQuestion(SLICES[data.wheelSliceIdx], TRIVIA_ALL[data.deckIndices[data.round - 1]]);
+        }
+      }
+    }
+
+    // ======================================================
+    // 1. Game Logic: 60s Guess Player
+    // ======================================================
+    let activePlayer = null;
+    function startGuessGame() {
+      showScreen('screen-guess');
+      renderGuessRound();
+    }
+    function renderGuessRound() {
+      showScreen('screen-guess');
+      if (currentRound > maxRounds) { showWinner(); return; }
+      const deck = playMode === 'online' ? roomState.deckIndices : localDeck;
+      activePlayer = PLAYERS_DB[deck[(currentRound - 1) % deck.length]];
+      roundLocked = false;
+      attemptsLeft = playMode === 'online' ? (roomState.attemptsLeft ?? 3) : 3;
+
+      renderHearts('guess-attempts', attemptsLeft);
+      const dbadge = document.getElementById('guess-diff-badge');
+      dbadge.className = diffBadgeClass(activePlayer.diff);
+      dbadge.textContent = diffLabel(activePlayer.diff);
+      document.getElementById('guess-hint').textContent = '(' + activePlayer.hint + ')';
+      document.getElementById('guess-round-counter').textContent = 'جولة ' + currentRound + ' من ' + maxRounds;
+      document.getElementById('guess-feedback').className = 'feedback hidden';
+      document.getElementById('guess-input').value = '';
+
+      const cp = document.getElementById('career-path');
+      cp.innerHTML = '';
+      activePlayer.clubs.forEach((club, idx) => {
+        const el = document.createElement('div');
+        el.className = 'club-chip';
+        el.textContent = club;
+        cp.appendChild(el);
+        if (idx < activePlayer.clubs.length - 1) {
+          const arr = document.createElement('span');
+          arr.className = 'club-arrow';
+          arr.textContent = '←';
+          cp.appendChild(arr);
+        }
+      });
+
+      updateTurnBoxes('guess');
+      startCountdown('guess-timer', 'guess-timer-ring', () => finishGuessTurn(false, 'انتهى الوقت!'));
+
+      const inpArea = document.getElementById('guess-input-area');
+      const waitBox = document.getElementById('guess-wait-box');
+      if (isMyTurn()) {
+        inpArea.classList.remove('hidden');
+        waitBox.classList.add('hidden');
+        setTimeout(() => document.getElementById('guess-input').focus(), 100);
+      } else {
+        inpArea.classList.add('hidden');
+        waitBox.classList.remove('hidden');
+        waitBox.textContent = '⏳ دور ' + (currentTurn === 1 ? p1Name : p2Name) + ' — انتظر تخمينه...';
+        if (playMode === 'bot' && currentTurn === 2) {
+          setTimeout(() => {
+            if (roundLocked) return;
+            stopAllTimers();
+            const ok = Math.random() < 0.55;
+            finishGuessTurn(ok, ok ? (p2Name + ' خمن اللاعب صح!') : (p2Name + ' لم يعرف اللاعب!'));
+          }, 2000);
+        }
+      }
+    }
+
+    function finishGuessTurn(correct, msg) {
+      roundLocked = true;
+      if (correct) { if (currentTurn === 1) p1Score++; else p2Score++; }
+      const fullMsg = (correct ? '✅ ' : '⏱️ ') + msg + ' — اللاعب هو: ' + activePlayer.nameAr + (correct ? ' (+1)' : '');
+      const fb = document.getElementById('guess-feedback');
+      fb.className = 'feedback ' + (correct ? 'fb-ok' : 'fb-err');
+      fb.textContent = fullMsg;
+      updateTurnBoxes('guess');
+
+      if (playMode === 'online') {
+        patchRoom({ p1Score, p2Score, feedback: { ok: correct, msg: fullMsg } });
+        setTimeout(() => {
+          if (currentRound >= maxRounds) patchRoom({ status: 'finished' });
+          else patchRoom({ round: currentRound + 1, turn: currentTurn === 1 ? 2 : 1, attemptsLeft: 3, feedback: null });
+        }, 1900);
+      } else {
+        setTimeout(() => {
+          currentRound++;
+          currentTurn = currentTurn === 1 ? 2 : 1;
+          renderGuessRound();
+        }, 1800);
+      }
+    }
+
+    window.submitGuess = function () {
+      if (roundLocked || !isMyTurn()) return;
+      const inp = document.getElementById('guess-input');
+      const val = inp.value.trim();
+      setOnlineStatus('جاري الاتصال بغرفة صديقك (' + code + ')...', false);
+
+      try {
+        peer = new Peer();
+        peer.on('open', () => {
+          const c = peer.connect('sheno-' + code, { reliable: true });
+          bindPeerConnection(c);
+          c.on('open', () => {
+            document.getElementById('room-header-code').textContent = 'غرفة: ' + code;
+            document.getElementById('room-header-badge').classList.remove('hidden');
+            sendPeerData({ type: 'guest_join', name: nick });
+          });
+        });
+        peer.on('error', () => {
+          setOnlineStatus('لم يتم العثور على الغرفة! تأكد أن صديقك فتحها وما زال في شاشة الانتظار.', true);
+        });
+      } catch (e) {
+        setOnlineStatus('⚠️ الاتصال المباشر (WebSocket) غير مسموح به داخل نافذة المعاينة. افتح رابط موقعك على GitHub Pages للعب أونلاين مع صديقك.', true);
+      }
+    };
+
+    // ======================================================
+    // 2. Game Logic: Wheel of Fortune
+    // ======================================================
+    const SLICES = [
+      { diff: 'easy', label: 'سهل', pts: 1, color: '#10b981' },
+      { diff: 'medium', label: 'متوسط', pts: 2, color: '#f59e0b' },
+      { diff: 'hard', label: 'صعب', pts: 3, color: '#ef4444' },
+      { diff: 'easy', label: 'سهل', pts: 1, color: '#059669' },
+      { diff: 'medium', label: 'متوسط', pts: 2, color: '#d97706' },
+      { diff: 'hard', label: 'صعب', pts: 3, color: '#dc2626' }
+    ];
+    let wheelAngle = 0, isSpinning = false, activeSlice = null, activeQuestion = null;
+
+    function drawWheel() {
+      const c = document.getElementById('wheel-canvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const cx = c.width / 2, cy = c.height / 2, r = cx - 10;
+      const arc = (Math.PI * 2) / SLICES.length;
+      ctx.clearRect(0, 0, c.width, c.height);
+      SLICES.forEach((s, i) => {
+        const start = wheelAngle + i * arc;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, start + arc);
+        ctx.closePath();
+        ctx.fillStyle = s.color;
+        ctx.fill();
+        ctx.strokeStyle = '#07131a';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + arc / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 18px Tahoma, Arial, sans-serif';
+        ctx.fillText(s.label, r - 24, 2);
+        ctx.font = 'bold 13px Tahoma, Arial, sans-serif';
+        ctx.fillText('(' + s.pts + (s.pts === 1 ? ' نقطة)' : ' نقاط)'), r - 24, 22);
+        ctx.restore();
+      });
+      ctx.beginPath();
+      ctx.arc(cx, cy, 26, 0, Math.PI * 2);
+      ctx.fillStyle = '#07131a';
+      ctx.fill();
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 5;
+      ctx.stroke();
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = 'bold 15px Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('SG', cx, cy + 1);
+    }
+
+    function startWheelGame() {
+      isSpinning = false; roundLocked = false;
+      showScreen('screen-wheel');
+      drawWheel();
+      prepareWheelTurn();
+    }
+
+    function renderWheelOnlineRound(data) {
+      showScreen('screen-wheel');
+      drawWheel();
+      prepareWheelTurn();
+    }
+
+    function prepareWheelTurn() {
+      if (currentRound > maxRounds) { showWinner(); return; }
+      updateTurnBoxes('wheel');
+      document.getElementById('wheel-round-badge').textContent = currentRound + ' / ' + maxRounds;
+      document.getElementById('q-round-counter').textContent = 'السؤال ' + currentRound + ' من ' + maxRounds;
+      document.getElementById('wheel-stage').classList.remove('hidden');
+      document.getElementById('question-stage').classList.add('hidden');
+      document.getElementById('wheel-result-badge').classList.add('hidden');
+      const btn = document.getElementById('spin-btn');
+      if (isMyTurn()) {
+        btn.disabled = false;
+        btn.textContent = 'لف العجلة 🎡';
+      } else {
+        btn.disabled = true;
+        btn.textContent = 'دور ' + (currentTurn === 1 ? p1Name : p2Name) + '...';
+        if (playMode === 'bot' && currentTurn === 2) setTimeout(window.spinWheel, 700);
+      }
+    }
+
+    window.spinWheel = function () {
+      if (isSpinning) return;
+      if (playMode === 'online' && !isMyTurn()) return;
+      isSpinning = true;
+      document.getElementById('spin-btn').disabled = true;
+      const start = wheelAngle;
+      const rot = (Math.PI * 2) * (5 + Math.random() * 4);
+      const dur = 2000;
+      const t0 = performance.now();
+      function step(now) {
+        const p = Math.min(1, (now - t0) / dur);
+        wheelAngle = start + rot * (1 - Math.pow(1 - p, 3));
+        drawWheel();
+        if (p < 1) {
+          requestAnimationFrame(step);
+        } else {
+          isSpinning = false;
+          const arc = (Math.PI * 2) / SLICES.length;
+          const norm = (((Math.PI * 1.5 - wheelAngle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+          const idx = Math.floor(norm / arc);
+          activeSlice = SLICES[idx];
+          const badge = document.getElementById('wheel-result-badge');
+          badge.classList.remove('hidden');
+          badge.textContent = activeSlice.label + ' • ' + activeSlice.pts + (activeSlice.pts === 1 ? ' نقطة' : ' نقاط');
+          badge.style.backgroundColor = activeSlice.color;
+          const deck = playMode === 'online' ? roomState.deckIndices : localDeck;
+          const qObj = TRIVIA_DB[activeSlice.diff][Math.floor(Math.random() * TRIVIA_DB[activeSlice.diff].length)];
+          if (playMode === 'online') {
+            patchRoom({ wheelStage: 'question', wheelSliceIdx: idx, wheelAngle });
+          }
+          setTimeout(() => showQuestion(activeSlice, qObj), 650);
+        }
+      }
+      requestAnimationFrame(step);
+    };
+
+    function showQuestion(slice, qObj) {
+      activeSlice = slice; activeQuestion = qObj; roundLocked = false;
+      document.getElementById('wheel-stage').classList.add('hidden');
+      document.getElementById('question-stage').classList.remove('hidden');
+      document.getElementById('q-feedback').className = 'feedback hidden';
+      const badge = document.getElementById('q-diff-badge');
+      badge.textContent = slice.label + ' • ' + slice.pts + (slice.pts === 1 ? ' نقطة' : ' نقاط');
+      badge.style.backgroundColor = slice.color;
+      document.getElementById('q-text').textContent = qObj.q;
+
+      const wrap = document.getElementById('q-options');
+      wrap.innerHTML = '';
+      qObj.opts.forEach((opt, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn';
+        b.textContent = opt;
+        if (!isMyTurn()) b.disabled = true;
+        else b.onclick = () => answerQuestion(idx);
+        wrap.appendChild(b);
+      });
+
+      if (playMode === 'bot' && currentTurn === 2) {
+        setTimeout(() => {
+          const chance = slice.diff === 'easy' ? 0.75 : slice.diff === 'medium' ? 0.55 : 0.35;
+          const pick = Math.random() < chance ? qObj.ans : [0, 1, 2, 3].filter(x => x !== qObj.ans)[0];
+          answerQuestion(pick);
+        }, 1200);
+      }
+    }
+
+    function answerQuestion(idx) {
+      if (roundLocked) return;
+      roundLocked = true;
+      const ok = (idx === activeQuestion.ans);
+      const btns = document.querySelectorAll('#q-options .opt-btn');
+      btns.forEach(b => b.disabled = true);
+      if (btns[activeQuestion.ans]) btns[activeQuestion.ans].classList.add('opt-correct');
+      if (!ok && btns[idx]) btns[idx].classList.add('opt-wrong');
+
+      const fb = document.getElementById('q-feedback');
+      fb.className = 'feedback ' + (ok ? 'fb-ok' : 'fb-err');
+      if (ok) {
+        if (currentTurn === 1) p1Score += activeSlice.pts; else p2Score += activeSlice.pts;
+        fb.textContent = '✅ إجابة صحيحة! +' + activeSlice.pts + (activeSlice.pts === 1 ? ' نقطة' : ' نقاط');
+      } else {
+        fb.textContent = '❌ إجابة خاطئة! لا نقاط — الصحيحة: ' + activeQuestion.opts[activeQuestion.ans];
+      }
+      updateTurnBoxes('wheel');
+
+      if (playMode === 'online') {
+        patchRoom({ p1Score, p2Score });
+        setTimeout(() => {
+          if (currentRound >= maxRounds) patchRoom({ status: 'finished' });
+          else patchRoom({ round: currentRound + 1, turn: currentTurn === 1 ? 2 : 1, wheelStage: 'spin', wheelSliceIdx: -1 });
+        }, 1700);
+      } else {
+        setTimeout(() => {
+          currentRound++;
+          currentTurn = currentTurn === 1 ? 2 : 1;
+          prepareWheelTurn();
+        }, 1700);
+      }
+    }
+
+    // ======================================================
+    // 3. Game Logic: Starting XI
+    // ======================================================
+    let xiMatch = null, xiHiddenStates = {}, xiSelectedIdx = -1;
+    function startXIGame() {
+      showScreen('screen-xi');
+      renderXIRound();
+    }
+    function autoSelectNextHidden() {
+      for (let i = 0; i < xiMatch.players.length; i++) {
+        if (xiMatch.players[i].hidden && !xiHiddenStates[i]) { xiSelectedIdx = i; return; }
+      }
+      xiSelectedIdx = -1;
+    }
+    function renderXIPitch() {
+      const layer = document.getElementById('xi-players-layer');
+      layer.innerHTML = '';
+      let rem = 0;
+      xiMatch.players.forEach((pl, idx) => {
+        const slot = document.createElement('div');
+        slot.className = 'pitch-slot';
+        slot.style.left = pl.x + '%';
+        slot.style.top = pl.y + '%';
+        if (!pl.hidden) {
+          slot.innerHTML = '<div class="dot-known">' + pl.pos + '</div><div class="name-tag">' + pl.short + '</div>';
+        } else if (xiHiddenStates[idx]) {
+          slot.innerHTML = '<div class="dot-solved">✓</div><div class="name-tag tag-solved">' + pl.short + '</div>';
+        } else {
+          rem++;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'dot-hidden' + (idx === xiSelectedIdx ? ' selected' : '');
+          b.textContent = '?';
+          b.onclick = () => {
+            if (roundLocked || !isMyTurn()) return;
+            xiSelectedIdx = idx;
+            renderXIPitch();
+            document.getElementById('xi-input').focus();
+          };
+          slot.appendChild(b);
+          const tg = document.createElement('div');
+          tg.className = 'name-tag tag-hidden';
+          tg.textContent = pl.pos;
+          slot.appendChild(tg);
+        }
+        layer.appendChild(slot);
+      });
+      document.getElementById('xi-remaining-count').textContent = 'المتبقي: ' + rem;
+      document.getElementById('xi-selected-hint').textContent =
+        (xiSelectedIdx !== -1) ? ('المركز المحدد: ' + xiMatch.players[xiSelectedIdx].pos) : 'اكتملت التشكيلة!';
+    }
+
+    function renderXIRound() {
+      showScreen('screen-xi');
+      if (currentRound > maxRounds) { showWinner(); return; }
+      const deck = playMode === 'online' ? roomState.deckIndices : localDeck;
+      xiMatch = XI_MATCHES_DB[deck[(currentRound - 1) % deck.length]];
+      roundLocked = false;
+      attemptsLeft = playMode === 'online' ? (roomState.attemptsLeft ?? 3) : 3;
+      xiHiddenStates = {};
+      xiSelectedIdx = -1;
+      autoSelectNextHidden();
+
+      renderHearts('xi-attempts', attemptsLeft);
+      document.getElementById('xi-team-badge').textContent = xiMatch.team;
+      document.getElementById('xi-year-badge').textContent = xiMatch.year;
+      document.getElementById('xi-formation-badge').textContent = xiMatch.formation;
+      document.getElementById('xi-match-title').textContent = xiMatch.title;
+      document.getElementById('xi-match-score').textContent = xiMatch.score;
+      document.getElementById('xi-round-counter').textContent = 'مباراة ' + currentRound + ' من ' + maxRounds;
+      document.getElementById('xi-feedback').className = 'feedback hidden';
+      document.getElementById('xi-input').value = '';
+      updateTurnBoxes('xi');
+      renderXIPitch();
+
+      startCountdown('xi-timer', 'xi-timer-ring', () => finishXITurn(false, 'انتهى الوقت!'));
+
+      const inpArea = document.getElementById('xi-input-area');
+      const waitBox = document.getElementById('xi-wait-box');
+      if (isMyTurn()) {
+        inpArea.classList.remove('hidden');
+        waitBox.classList.add('hidden');
+      } else {
+        inpArea.classList.add('hidden');
+        waitBox.classList.remove('hidden');
+        waitBox.textContent = '⏳ دور ' + (currentTurn === 1 ? p1Name : p2Name) + ' يخمن التشكيلة...';
+        if (playMode === 'bot' && currentTurn === 2) {
+          setTimeout(() => {
+            if (roundLocked) return;
+            stopAllTimers();
+            let solved = 0;
+            xiMatch.players.forEach((pl, idx) => {
+              if (pl.hidden && Math.random() < 0.6) { xiHiddenStates[idx] = true; p2Score++; solved++; }
+            });
+            finishXITurn(true, p2Name + ' خمن ' + solved + ' لاعبين!');
+          }, 2000);
+        }
+      }
+    }
+
+    function finishXITurn(ok, msg) {
+      roundLocked = true;
+      xiMatch.players.forEach((pl, idx) => { if (pl.hidden) xiHiddenStates[idx] = true; });
+      renderXIPitch();
+      const fb = document.getElementById('xi-feedback');
+      fb.className = 'feedback ' + (ok ? 'fb-ok' : 'fb-err');
+      fb.textContent = (ok ? '🎉 ' : '⏱️ ') + msg;
+      updateTurnBoxes('xi');
+      if (playMode === 'online') {
+        const solvedArr = Object.keys(xiHiddenStates).map(Number);
+        patchRoom({ p1Score, p2Score, xiSolved: solvedArr, feedback: { ok, msg } });
+        setTimeout(() => {
+          if (currentRound >= maxRounds) patchRoom({ status: 'finished' });
+          else patchRoom({ round: currentRound + 1, turn: currentTurn === 1 ? 2 : 1, attemptsLeft: 3, xiSolved: [], feedback: null });
+        }, 2100);
+      } else {
+        setTimeout(() => {
+          currentRound++;
+          currentTurn = currentTurn === 1 ? 2 : 1;
+          renderXIRound();
+        }, 2100);
+      }
+    }
+
+    window.submitXIGuess = function () {
+      if (roundLocked || !isMyTurn() || xiSelectedIdx === -1) return;
+      const inp = document.getElementById('xi-input');
+      const val = inp.value.trim();
+      if (!val) return;
+      const target = xiMatch.players[xiSelectedIdx];
+      if (isMatch(val, { nameAr: target.name, aliases: [target.short].concat(target.aliases || []) })) {
+        xiHiddenStates[xiSelectedIdx] = true;
+        if (currentTurn === 1) p1Score++; else p2Score++;
+        updateTurnBoxes('xi');
+        inp.value = '';
+        const fb = document.getElementById('xi-feedback');
+        fb.className = 'feedback fb-ok';
+        fb.textContent = '✅ صحيح! ' + target.name + ' (+1)';
+        autoSelectNextHidden();
+        renderXIPitch();
+        if (playMode === 'online') {
+          patchRoom({ p1Score, p2Score, xiSolved: Object.keys(xiHiddenStates).map(Number) });
+        }
+        if (xiSelectedIdx === -1) {
+          stopAllTimers();
+          finishXITurn(true, 'رائع! أكملت التشكيلة بالكامل!');
+        }
+      } else {
+        attemptsLeft--;
+        renderHearts('xi-attempts', attemptsLeft);
+        if (playMode === 'online') patchRoom({ attemptsLeft });
+        if (attemptsLeft <= 0) {
+          stopAllTimers();
+          finishXITurn(false, 'استنفدت الـ 3 محاولات!');
+          return;
+        }
+        const fbe = document.getElementById('xi-feedback');
+        fbe.className = 'feedback fb-err shake';
+        fbe.textContent = '❌ غلط! متبقي ' + attemptsLeft + (attemptsLeft === 1 ? ' محاولة' : ' محاولات');
+        inp.select();
+      }
+    };
+
+    // ======================================================
+    // 4. Game Logic: Emoji Quiz
+    // ======================================================
+    let activeEmoji = null;
+    function startEmojiGame() {
+      showScreen('screen-emoji');
+      renderEmojiRound();
+    }
+    function renderEmojiRound() {
+      showScreen('screen-emoji');
+      if (currentRound > maxRounds) { showWinner(); return; }
+      const deck = playMode === 'online' ? roomState.deckIndices : localDeck;
+      activeEmoji = EMOJI_DB[deck[(currentRound - 1) % deck.length]];
+      roundLocked = false;
+      attemptsLeft = playMode === 'online' ? (roomState.attemptsLeft ?? 3) : 3;
+
+      renderHearts('emoji-attempts', attemptsLeft);
+      const dbadge = document.getElementById('emoji-diff-badge');
+      dbadge.className = diffBadgeClass(activeEmoji.diff);
+      dbadge.textContent = diffLabel(activeEmoji.diff);
+      document.getElementById('emoji-display').textContent = activeEmoji.emoji;
+      document.getElementById('emoji-hint').textContent = '(' + activeEmoji.hint + ')';
+      document.getElementById('emoji-round-counter').textContent = 'جولة ' + currentRound + ' من ' + maxRounds;
+      document.getElementById('emoji-feedback').className = 'feedback hidden';
+      document.getElementById('emoji-input').value = '';
+      updateTurnBoxes('emoji');
+      startCountdown('emoji-timer', 'emoji-timer-ring', () => finishEmojiTurn(false, 'انتهى الوقت!'));
+
+      const inpArea = document.getElementById('emoji-input-area');
+      const waitBox = document.getElementById('emoji-wait-box');
+      if (isMyTurn()) {
+        inpArea.classList.remove('hidden');
+        waitBox.classList.add('hidden');
+        setTimeout(() => document.getElementById('emoji-input').focus(), 100);
+      } else {
+        inpArea.classList.add('hidden');
+        waitBox.classList.remove('hidden');
+        waitBox.textContent = '⏳ دور ' + (currentTurn === 1 ? p1Name : p2Name) + ' يفكر في الإيموجي...';
+        if (playMode === 'bot' && currentTurn === 2) {
+          setTimeout(() => {
+            if (roundLocked) return;
+            stopAllTimers();
+            const ok = Math.random() < 0.55;
+            finishEmojiTurn(ok, ok ? (p2Name + ' خمن صح!') : (p2Name + ' لم يعرفه!'));
+          }, 1900);
+        }
+      }
+    }
+
+    function finishEmojiTurn(ok, msg) {
+      roundLocked = true;
+      if (ok) { if (currentTurn === 1) p1Score++; else p2Score++; }
+      const fullMsg = (ok ? '✅ ' : '⏱️ ') + msg + ' — الإجابة: ' + activeEmoji.nameAr + (ok ? ' (+1)' : '');
+      const fb = document.getElementById('emoji-feedback');
+      fb.className = 'feedback ' + (ok ? 'fb-ok' : 'fb-err');
+      fb.textContent = fullMsg;
+      updateTurnBoxes('emoji');
+      if (playMode === 'online') {
+        patchRoom({ p1Score, p2Score, feedback: { ok, msg: fullMsg } });
+        setTimeout(() => {
+          if (currentRound >= maxRounds) patchRoom({ status: 'finished' });
+          else patchRoom({ round: currentRound + 1, turn: currentTurn === 1 ? 2 : 1, attemptsLeft: 3, feedback: null });
+        }, 1800);
+      } else {
+        setTimeout(() => {
+          currentRound++;
+          currentTurn = currentTurn === 1 ? 2 : 1;
+          renderEmojiRound();
+        }, 1700);
+      }
+    }
+
+    window.submitEmojiGuess = function () {
+      if (roundLocked || !isMyTurn()) return;
+      const inp = document.getElementById('emoji-input');
+      const val = inp.value.trim();
+      if (!val) return;
+      if (isMatch(val, activeEmoji)) {
+        stopAllTimers();
+        finishEmojiTurn(true, 'إجابة صحيحة!');
+      } else {
+        attemptsLeft--;
+        renderHearts('emoji-attempts', attemptsLeft);
+        if (playMode === 'online') patchRoom({ attemptsLeft });
+        if (attemptsLeft <= 0) {
+          stopAllTimers();
+          finishEmojiTurn(false, 'استنفدت الـ 3 محاولات!');
+          return;
+        }
+        const fb = document.getElementById('emoji-feedback');
+        fb.className = 'feedback fb-err shake';
+        fb.textContent = '❌ غلط! متبقي ' + attemptsLeft + (attemptsLeft === 1 ? ' محاولة' : ' محاولات');
+        inp.select();
+      }
+    };
+
+    // ======================================================
+    // 5. Game Logic: Rank It
+    // ======================================================
+    let activeRank = null, rankShuffled = [], rankSelection = [];
+    function startRankGame() {
+      showScreen('screen-rank');
+      renderRankRound();
+    }
+    function renderRankPool() {
+      const pool = document.getElementById('rank-pool');
+      pool.innerHTML = '';
+      if (!activeRank || !Array.isArray(activeRank.order)) return;
+      rankShuffled.forEach(item => {
+        const pos = rankSelection.indexOf(item);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rank-item' + (pos !== -1 ? ' picked' : '');
+        btn.innerHTML = '<span>' + item + '</span><span class="rank-num">' + (pos !== -1 ? (pos + 1) : '?') + '</span>';
+        btn.onclick = () => {
+          if (roundLocked || !isMyTurn()) return;
+          const i = rankSelection.indexOf(item);
+          if (i !== -1) rankSelection.splice(i, 1);
+          else if (rankSelection.length < activeRank.order.length) rankSelection.push(item);
+          renderRankPool();
+        };
+        pool.appendChild(btn);
+      });
+      document.getElementById('rank-submit-btn').disabled = (rankSelection.length !== activeRank.order.length);
+    }
+
+    window.resetRankSelection = function () {
+      if (roundLocked || !isMyTurn()) return;
+      rankSelection = [];
+      renderRankPool();
+    };
+
+    function renderRankRound() {
+      showScreen('screen-rank');
+      if (currentRound > maxRounds) { showWinner(); return; }
+      const deck = playMode === 'online' ? roomState.deckIndices : localDeck;
+      activeRank = RANK_DB[deck[(currentRound - 1) % deck.length]];
+      rankShuffled = activeRank.order.slice().sort(() => Math.random() - 0.5);
+      rankSelection = [];
+      roundLocked = false;
+      attemptsLeft = playMode === 'online' ? (roomState.attemptsLeft ?? 3) : 3;
+
+      renderHearts('rank-attempts', attemptsLeft);
+      const dbadge = document.getElementById('rank-diff-badge');
+      dbadge.className = diffBadgeClass(activeRank.diff);
+      dbadge.textContent = diffLabel(activeRank.diff);
+      document.getElementById('rank-question').textContent = activeRank.q;
+      document.getElementById('rank-round-counter').textContent = 'جولة ' + currentRound + ' من ' + maxRounds;
+      document.getElementById('rank-feedback').className = 'feedback hidden';
+      updateTurnBoxes('rank');
+      renderRankPool();
+
+      startCountdown('rank-timer', 'rank-timer-ring', () => finishRankTurn(false, 'انتهى الوقت!'));
+
+      const acts = document.getElementById('rank-actions');
+      const waitBox = document.getElementById('rank-wait-box');
+      if (isMyTurn()) {
+        acts.classList.remove('hidden');
+        waitBox.classList.add('hidden');
+      } else {
+        acts.classList.add('hidden');
+        waitBox.classList.remove('hidden');
+        waitBox.textContent = '⏳ دور ' + (currentTurn === 1 ? p1Name : p2Name) + ' يرتب الإجابات...';
+        if (playMode === 'bot' && currentTurn === 2) {
+          setTimeout(() => {
+            if (roundLocked) return;
+            stopAllTimers();
+            const ok = Math.random() < 0.5;
+            finishRankTurn(ok, ok ? (p2Name + ' رتبهم صح!') : (p2Name + ' أخطأ في الترتيب!'));
+          }, 2000);
+        }
+      }
+    }
+
+    function finishRankTurn(ok, msg) {
+      roundLocked = true;
+      if (ok) { if (currentTurn === 1) p1Score += 2; else p2Score += 2; }
+      const fullMsg = (ok ? '✅ ' : '⏱️ ') + msg + (ok ? ' (+2)' : (' — الصحيح: ' + activeRank.order.join(' ← ')));
+      const fb = document.getElementById('rank-feedback');
+      fb.className = 'feedback ' + (ok ? 'fb-ok' : 'fb-err');
+      fb.textContent = fullMsg;
+      updateTurnBoxes('rank');
+      if (playMode === 'online') {
+        patchRoom({ p1Score, p2Score, feedback: { ok, msg: fullMsg } });
+        setTimeout(() => {
+          if (currentRound >= maxRounds) patchRoom({ status: 'finished' });
+          else patchRoom({ round: currentRound + 1, turn: currentTurn === 1 ? 2 : 1, attemptsLeft: 3, feedback: null });
+        }, 2300);
+      } else {
+        setTimeout(() => {
+          currentRound++;
+          currentTurn = currentTurn === 1 ? 2 : 1;
+          renderRankRound();
+        }, 2200);
+      }
+    }
+
+    window.submitRank = function () {
+      if (roundLocked || !isMyTurn() || !activeRank || rankSelection.length !== activeRank.order.length) return;
+      const ok = activeRank.order.every((v, i) => v === rankSelection[i]);
+      if (ok) {
+        stopAllTimers();
+        finishRankTurn(true, 'ترتيب صحيح بالكامل!');
+      } else {
+        attemptsLeft--;
+        renderHearts('rank-attempts', attemptsLeft);
+        if (playMode === 'online') patchRoom({ attemptsLeft });
+        if (attemptsLeft <= 0) {
+          stopAllTimers();
+          finishRankTurn(false, 'استنفدت الـ 3 محاولات!');
+          return;
+        }
+        const fb = document.getElementById('rank-feedback');
+        fb.className = 'feedback fb-err shake';
+        fb.textContent = '❌ الترتيب غير صحيح! متبقي ' + attemptsLeft + (attemptsLeft === 1 ? ' محاولة' : ' محاولات');
+      }
+    };
+
+    drawWheel();
+  </script>
+</body>
+</html>
